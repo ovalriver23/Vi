@@ -152,7 +152,7 @@ Each phase ends with something that runs. Tick boxes as tasks are completed.
 - [x] `ProviderScope`, `go_router` with an empty Plan screen and Settings screen
 - [x] App theme (light and dark) with the palette
 - [x] Simple strings file for user-facing text
-- [ ] `README.md`: what Vi is, how to run, how to test
+- [x] `README.md`: what Vi is, how to run, how to test
 - [x] `.gitignore` reviewed (build outputs, keystores, `.env`)
 - [ ] GitHub Actions workflow on push and pull request: `flutter pub get`,
       `dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`
