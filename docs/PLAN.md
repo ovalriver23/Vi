@@ -149,7 +149,7 @@ Each phase ends with something that runs. Tick boxes as tasks are completed.
 - [x] Add approved packages to `pubspec.yaml`
 - [ ] `analysis_options.yaml` with `very_good_analysis`
 - [ ] Create the folder structure from CLAUDE.md with placeholder files
-- [ ] `ProviderScope`, `go_router` with an empty Plan screen and Settings screen
+- [x] `ProviderScope`, `go_router` with an empty Plan screen and Settings screen
 - [x] App theme (light and dark) with the palette
 - [x] Simple strings file for user-facing text
 - [ ] `README.md`: what Vi is, how to run, how to test
