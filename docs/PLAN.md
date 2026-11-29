@@ -147,7 +147,7 @@ Each phase ends with something that runs. Tick boxes as tasks are completed.
 - [x] `flutter create --org com.ovalriver23 --project-name vi .` in the repo root
 - [x] Set Android `minSdk` 24 and iOS deployment target 16.0
 - [x] Add approved packages to `pubspec.yaml`
-- [ ] `analysis_options.yaml` with `very_good_analysis`
+- [x] `analysis_options.yaml` with `very_good_analysis`
 - [x] Create the folder structure from CLAUDE.md with placeholder files
 - [x] `ProviderScope`, `go_router` with an empty Plan screen and Settings screen
 - [x] App theme (light and dark) with the palette
@@ -258,3 +258,5 @@ screen, and the next morning shows the new day highlighted.
 Record every change to this plan here, with the date and a one-line reason.
 
 - 2026-11-28 — Initial plan written.
+- 2026-11-30 — `public_member_api_docs` lint turned off: Vi is an app, not a
+  published package; doc comments on every public member are noise.
