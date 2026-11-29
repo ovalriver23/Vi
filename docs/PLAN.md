@@ -154,7 +154,7 @@ Each phase ends with something that runs. Tick boxes as tasks are completed.
 - [x] Simple strings file for user-facing text
 - [x] `README.md`: what Vi is, how to run, how to test
 - [x] `.gitignore` reviewed (build outputs, keystores, `.env`)
-- [ ] GitHub Actions workflow on push and pull request: `flutter pub get`,
+- [x] GitHub Actions workflow on push and pull request: `flutter pub get`,
       `dart format --set-exit-if-changed .`, `flutter analyze`, `flutter test`
 
 Done when: the app launches on Android (and iOS if a Mac is available), shows an
