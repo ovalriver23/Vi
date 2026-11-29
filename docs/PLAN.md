@@ -145,7 +145,7 @@ Each phase ends with something that runs. Tick boxes as tasks are completed.
 ### Phase 0 — Project setup (`phase-0-setup`)
 
 - [x] `flutter create --org com.ovalriver23 --project-name vi .` in the repo root
-- [ ] Set Android `minSdk` 24 and iOS deployment target 16.0
+- [x] Set Android `minSdk` 24 and iOS deployment target 16.0
 - [x] Add approved packages to `pubspec.yaml`
 - [ ] `analysis_options.yaml` with `very_good_analysis`
 - [ ] Create the folder structure from CLAUDE.md with placeholder files
