@@ -117,7 +117,7 @@ Rules:
 ## Git
 
 - One branch per phase: `phase-0-setup`, `phase-1-tasks`, `phase-2-rendering`,
-  `phase-3-android`, `phase-4-ios`, `phase-5-polish`. Open a pull request to
+  `phase-3-ios`, `phase-4-android`, `phase-5-polish`. Open a pull request to
   `main` when a phase is done.
 - Small commits, one logical change each.
 - Conventional Commits, in English: `feat: add task repository`,

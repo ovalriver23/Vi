@@ -198,29 +198,14 @@ survives app restarts, all tests pass.
 Done when: the preview looks right, a PNG can be exported and inspected, goldens
 are committed.
 
-### Phase 3 — Android (`phase-3-android`)
+### Phase 3 — iOS (`phase-3-ios`)  — requires a Mac with Xcode
 
 - [ ] `WallpaperSetter` interface in Dart
-- [ ] Kotlin `WallpaperChannel`: method `setLockScreenWallpaper(path)` using
-      `WallpaperManager.setStream(..., FLAG_LOCK)`; `SET_WALLPAPER` permission
 - [ ] `WallpaperGenerator`: watches tasks and settings, debounces about one
-      second, renders, saves files, calls the setter
+      second, renders 7 images (today + 6 days) into `<documents>/wallpapers/`,
+      deletes old ones, calls the setter
 - [ ] Regenerate on app start and when the app returns to the foreground if the
       date changed
-- [ ] Midnight refresh with `workmanager`: a one-off task scheduled for just after
-      midnight that renders and sets the image, then schedules the next one
-- [ ] Handle errors (missing background, permission problems) with a clear
-      message in the app
-- [ ] Test on at least one real Android phone; note manufacturer quirks
-      (Xiaomi / Huawei background limits) in the README
-
-Done when: on an Android phone, editing a task updates the lock screen within a
-few seconds, and the highlighted day moves after midnight without opening the app.
-
-### Phase 4 — iOS (`phase-4-ios`)  — requires a Mac with Xcode
-
-- [ ] Generator renders 7 images (today + 6 days) into `<documents>/wallpapers/`
-      and deletes old ones
 - [ ] Swift App Intent `GetViWallpaperIntent` that returns today's PNG as a file
       (fallback: newest existing), with `openAppWhenRun = false`
 - [ ] `AppShortcutsProvider` so the action appears in the Shortcuts app
@@ -228,10 +213,27 @@ few seconds, and the highlighted day moves after midnight without opening the ap
       ("When Vi is closed" and "Time of day, 00:05") with "Set Wallpaper → Lock
       Screen" and "Run Immediately" turned on
 - [ ] "Test it" button in the guide that checks an image exists for today
+- [ ] Handle errors (missing background, no image for today) with a clear
+      message in the app
 - [ ] Test on a real iPhone
 
 Done when: on an iPhone, closing Vi after editing a task updates the lock
 screen, and the next morning shows the new day highlighted.
+
+### Phase 4 — Android (`phase-4-android`)
+
+- [ ] Kotlin `WallpaperChannel`: method `setLockScreenWallpaper(path)` using
+      `WallpaperManager.setStream(..., FLAG_LOCK)`; `SET_WALLPAPER` permission
+- [ ] Android `WallpaperSetter` implementation; on Android the generator only
+      renders today's image
+- [ ] Midnight refresh with `workmanager`: a one-off task scheduled for just after
+      midnight that renders and sets the image, then schedules the next one
+- [ ] Handle Android errors (permission problems) with a clear message in the app
+- [ ] Test on at least one real Android phone; note manufacturer quirks
+      (Xiaomi / Huawei background limits) in the README
+
+Done when: on an Android phone, editing a task updates the lock screen within a
+few seconds, and the highlighted day moves after midnight without opening the app.
 
 ### Phase 5 — Polish and release prep (`phase-5-polish`)
 
@@ -260,3 +262,7 @@ Record every change to this plan here, with the date and a one-line reason.
 - 2026-11-28 — Initial plan written.
 - 2026-11-30 — `public_member_api_docs` lint turned off: Vi is an app, not a
   published package; doc comments on every public member are noise.
+- 2026-11-30 — Phases 3 and 4 swapped: iOS first, then Android. The user's own
+  phone is an iPhone, so Vi can be used daily sooner. The shared parts
+  (`WallpaperSetter`, `WallpaperGenerator`, foreground regeneration) moved
+  into the iOS phase.
