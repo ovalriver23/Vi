@@ -278,3 +278,7 @@ Record every change to this plan here, with the date and a one-line reason.
 - 2026-12-04 — Open question 2 answered: within a day, timed tasks come first
   (sorted by start time), then untimed tasks (by manual sort order). Ties break
   by `createdAt` then `id` for a stable order. See `task_ordering.dart`.
+- 2026-12-04 — Open questions 1, 3, 4 answered for the wallpaper layout:
+  (1) when fewer than 7 days are shown they are Monday-fixed (5 = Mon–Fri,
+  6 = Mon–Sat); (3) at most 5 task cards per day column, then a "+N" label;
+  (4) past days of the current week are drawn dimmed on the lock screen.
