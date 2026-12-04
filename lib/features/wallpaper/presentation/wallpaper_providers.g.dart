@@ -344,3 +344,45 @@ final class BackgroundImageProvider
 }
 
 String _$backgroundImageHash() => r'0c7c84b966c1b93337c28d31b23307b190424a2b';
+
+/// Whether today's lock-screen image has been generated yet. The setup screen
+/// watches this and refreshes it when the user taps "Test it".
+
+@ProviderFor(todayWallpaperReady)
+final todayWallpaperReadyProvider = TodayWallpaperReadyProvider._();
+
+/// Whether today's lock-screen image has been generated yet. The setup screen
+/// watches this and refreshes it when the user taps "Test it".
+
+final class TodayWallpaperReadyProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Whether today's lock-screen image has been generated yet. The setup screen
+  /// watches this and refreshes it when the user taps "Test it".
+  TodayWallpaperReadyProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'todayWallpaperReadyProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$todayWallpaperReadyHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return todayWallpaperReady(ref);
+  }
+}
+
+String _$todayWallpaperReadyHash() =>
+    r'cb23d09f639a41339d77af0f842e07ff34901a80';

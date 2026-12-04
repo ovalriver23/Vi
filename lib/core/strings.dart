@@ -69,6 +69,29 @@ abstract final class AppStrings {
   static const backgroundSet = 'A background is set';
   static const backgroundNotSet = 'No background chosen yet';
 
+  static const setupOpen = 'Set up lock screen (iOS)';
+  static const setupTitle = 'Lock screen setup';
+  static const setupIntro =
+      'iOS does not let apps change the wallpaper directly. Set up two quick '
+      'Shortcuts automations once, and Vi keeps your lock screen up to date.';
+  static const setupStep1Title = '1. When you close Vi';
+  static const setupStep1Body =
+      'Shortcuts app → Automation → New → App. Choose Vi and "Is Closed". '
+      'Add action "Get Vi wallpaper", then "Set Wallpaper" → Lock Screen. '
+      'Turn on "Run Immediately".';
+  static const setupStep2Title = '2. Every morning';
+  static const setupStep2Body =
+      'Add another automation → Time of Day → 00:05. Use the same two actions: '
+      '"Get Vi wallpaper" then "Set Wallpaper" → Lock Screen, with '
+      '"Run Immediately" on. This moves the highlighted day after midnight.';
+  static const setupTest = 'Test it';
+  static const setupTestReady = "Today's wallpaper is ready to use.";
+  static const setupTestMissing =
+      'No wallpaper for today yet. Set a background, add a task, then try '
+      'again.';
+  static const setupNoBackground =
+      'Choose a background first so the lock screen has an image.';
+
   static const daysShownLabel = 'Days shown';
   static const textColorLabel = 'Text color';
   static const brightnessDark = 'Dark';

@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:vi/core/local_date.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/tasks/presentation/task_providers.dart';
+import 'package:vi/features/wallpaper/application/wallpaper_files.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_settings.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_settings_repository.dart';
 import 'package:vi/features/wallpaper/platform/background_image_store.dart';
@@ -55,6 +56,11 @@ Future<ui.Image?> backgroundImage(Ref ref) async {
       .watch(wallpaperRendererProvider)
       .loadBackground(settings?.backgroundPath);
 }
+
+/// Whether today's lock-screen image has been generated yet. The setup screen
+/// watches this and refreshes it when the user taps "Test it".
+@riverpod
+Future<bool> todayWallpaperReady(Ref ref) => todayWallpaperExists();
 
 /// Mediates wallpaper settings changes. Each setter reads the current row,
 /// applies one change, and writes it back so partial updates are safe.

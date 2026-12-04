@@ -99,6 +99,12 @@ class _SettingsBody extends ConsumerWidget {
           icon: const Icon(Icons.wallpaper_outlined),
           label: const Text(AppStrings.previewButton),
         ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => context.push(AppRoutes.setup),
+          icon: const Icon(Icons.phonelink_setup_outlined),
+          label: const Text(AppStrings.setupOpen),
+        ),
       ],
     );
   }
