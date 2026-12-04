@@ -1,0 +1,21 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    # freezed + json_annotation put @JsonKey on constructor parameters, which
+    # the analyzer reports as a false positive. This is the setup freezed's
+    # own documentation recommends.
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # Vi is an app, not a published package. Doc comments on every public
+    # member add noise without helping readers; we document the "why" where
+    # it is not obvious instead. Agreed with the user on 2026-11-30.
+    public_member_api_docs: false
