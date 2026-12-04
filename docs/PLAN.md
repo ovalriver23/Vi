@@ -9,7 +9,8 @@ drawn on top of the user's own wallpaper.
 - The lock screen clock and date stay the phone's own. Vi only adds the plan.
 - Tasks live only inside Vi (local database). There is no Google / Apple Calendar
   integration in version 1.
-- Platforms: Android and iOS, built with Flutter.
+- Platforms: iOS only for version 1, built with Flutter. Android is out of scope
+  for v1 (see Decision log); the code stays cross-platform so it can return later.
 
 ## 2. How it works (the core mechanism)
 
@@ -220,7 +221,11 @@ are committed.
 Done when: on an iPhone, closing Vi after editing a task updates the lock
 screen, and the next morning shows the new day highlighted.
 
-### Phase 4 — Android (`phase-4-android`)
+### Phase 4 — Android (`phase-4-android`) — OUT OF SCOPE FOR v1
+
+Deferred until an Android test device is available (see Decision log 2026-12-04).
+The shared code is written to stay cross-platform so this phase can be picked up
+later without rework.
 
 - [ ] Kotlin `WallpaperChannel`: method `setLockScreenWallpaper(path)` using
       `WallpaperManager.setStream(..., FLAG_LOCK)`; `SET_WALLPAPER` permission
@@ -266,3 +271,7 @@ Record every change to this plan here, with the date and a one-line reason.
   phone is an iPhone, so Vi can be used daily sooner. The shared parts
   (`WallpaperSetter`, `WallpaperGenerator`, foreground regeneration) moved
   into the iOS phase.
+- 2026-12-04 — Android dropped from v1: the user has no Android device to test
+  on, so Phase 4 is out of scope. The app targets iOS only for now. Code stays
+  cross-platform (the `WallpaperSetter` interface keeps the native part isolated)
+  so Android can return later. The `android/` folder is kept in the repo for now.
