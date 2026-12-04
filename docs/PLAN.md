@@ -201,25 +201,28 @@ are committed.
 
 ### Phase 3 — iOS (`phase-3-ios`)  — requires a Mac with Xcode
 
-- [ ] `WallpaperSetter` interface in Dart
-- [ ] `WallpaperGenerator`: watches tasks and settings, debounces about one
+- [x] `WallpaperSetter` interface in Dart
+- [x] `WallpaperGenerator`: watches tasks and settings, debounces about one
       second, renders 7 images (today + 6 days) into `<documents>/wallpapers/`,
       deletes old ones, calls the setter
-- [ ] Regenerate on app start and when the app returns to the foreground if the
+- [x] Regenerate on app start and when the app returns to the foreground if the
       date changed
-- [ ] Swift App Intent `GetViWallpaperIntent` that returns today's PNG as a file
-      (fallback: newest existing), with `openAppWhenRun = false`
-- [ ] `AppShortcutsProvider` so the action appears in the Shortcuts app
-- [ ] In-app setup guide: step-by-step screens for creating the two automations
+- [x] Swift App Intent `GetViWallpaperIntent` that returns today's PNG as a file
+      (fallback: newest existing), with `openAppWhenRun = false` — written in
+      `ios/Runner/GetViWallpaperIntent.swift`; must be added to the Xcode target
+- [x] `AppShortcutsProvider` so the action appears in the Shortcuts app — written
+      in the same file
+- [x] In-app setup guide: step-by-step screens for creating the two automations
       ("When Vi is closed" and "Time of day, 00:05") with "Set Wallpaper → Lock
       Screen" and "Run Immediately" turned on
-- [ ] "Test it" button in the guide that checks an image exists for today
-- [ ] Handle errors (missing background, no image for today) with a clear
+- [x] "Test it" button in the guide that checks an image exists for today
+- [x] Handle errors (missing background, no image for today) with a clear
       message in the app
-- [ ] Test on a real iPhone
+- [ ] Test on a real iPhone — pending device + Xcode (see `docs/IOS_SETUP.md`)
 
 Done when: on an iPhone, closing Vi after editing a task updates the lock
-screen, and the next morning shows the new day highlighted.
+screen, and the next morning shows the new day highlighted. (Dart + Swift code
+complete; on-device verification is the only remaining step.)
 
 ### Phase 4 — Android (`phase-4-android`) — OUT OF SCOPE FOR v1
 
@@ -278,6 +281,10 @@ Record every change to this plan here, with the date and a one-line reason.
 - 2026-12-04 — Open question 2 answered: within a day, timed tasks come first
   (sorted by start time), then untimed tasks (by manual sort order). Ties break
   by `createdAt` then `id` for a stable order. See `task_ordering.dart`.
+- 2026-12-04 — Phase 3 Dart + Swift code complete without a device: the
+  `WallpaperGenerator`, triggers, setup guide and the Swift App Intent are all
+  written. The Swift file is not yet in the Xcode target and nothing is verified
+  on hardware; `docs/IOS_SETUP.md` lists the remaining device steps.
 - 2026-12-04 — Open questions 1, 3, 4 answered for the wallpaper layout:
   (1) when fewer than 7 days are shown they are Monday-fixed (5 = Mon–Fri,
   6 = Mon–Sat); (3) at most 5 task cards per day column, then a "+N" label;
