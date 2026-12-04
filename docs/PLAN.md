@@ -171,12 +171,12 @@ empty Plan screen, and CI is green on GitHub.
       `delete`, `toggleDone`, `reorder`
 - [x] Repository tests with an in-memory database
 - [x] Task ordering logic (per open question 2) with tests
-- [ ] Plan screen: week header Monday–Sunday, switch to previous / next week,
+- [x] Plan screen: week header Monday–Sunday, switch to previous / next week,
       jump to today, select a day, list that day's tasks
-- [ ] Add / edit bottom sheet: title, day, optional start and end time, color
-- [ ] Delete (swipe with undo) and toggle done (checkbox, strikethrough)
-- [ ] Empty states ("Nothing planned")
-- [ ] Widget tests for adding, editing, completing and deleting a task
+- [x] Add / edit bottom sheet: title, day, optional start and end time, color
+- [x] Delete (swipe with undo) and toggle done (checkbox, strikethrough)
+- [x] Empty states ("Nothing planned")
+- [x] Widget tests for adding, editing, completing and deleting a task
 
 Done when: the user can manage a full week of tasks on a real phone, data
 survives app restarts, all tests pass.
