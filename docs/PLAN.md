@@ -163,14 +163,14 @@ empty Plan screen, and CI is green on GitHub.
 
 ### Phase 1 — Tasks (`phase-1-tasks`)
 
-- [ ] `LocalDate` type with full unit tests
-- [ ] Time helpers: minutes ↔ "HH:mm", validation
-- [ ] `Task` model (freezed)
-- [ ] drift database and `tasks` table, with a schema version and migration setup
-- [ ] `TaskRepository`: `watchWeek(weekStart)`, `watchDay(day)`, `add`, `update`,
+- [x] `LocalDate` type with full unit tests
+- [x] Time helpers: minutes ↔ "HH:mm", validation
+- [x] `Task` model (freezed)
+- [x] drift database and `tasks` table, with a schema version and migration setup
+- [x] `TaskRepository`: `watchWeek(weekStart)`, `watchDay(day)`, `add`, `update`,
       `delete`, `toggleDone`, `reorder`
-- [ ] Repository tests with an in-memory database
-- [ ] Task ordering logic (per open question 2) with tests
+- [x] Repository tests with an in-memory database
+- [x] Task ordering logic (per open question 2) with tests
 - [ ] Plan screen: week header Monday–Sunday, switch to previous / next week,
       jump to today, select a day, list that day's tasks
 - [ ] Add / edit bottom sheet: title, day, optional start and end time, color
@@ -275,3 +275,6 @@ Record every change to this plan here, with the date and a one-line reason.
   on, so Phase 4 is out of scope. The app targets iOS only for now. Code stays
   cross-platform (the `WallpaperSetter` interface keeps the native part isolated)
   so Android can return later. The `android/` folder is kept in the repo for now.
+- 2026-12-04 — Open question 2 answered: within a day, timed tasks come first
+  (sorted by start time), then untimed tasks (by manual sort order). Ties break
+  by `createdAt` then `id` for a stable order. See `task_ordering.dart`.
