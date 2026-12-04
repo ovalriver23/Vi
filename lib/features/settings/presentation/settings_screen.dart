@@ -105,6 +105,12 @@ class _SettingsBody extends ConsumerWidget {
           icon: const Icon(Icons.phonelink_setup_outlined),
           label: const Text(AppStrings.setupOpen),
         ),
+        const SizedBox(height: 24),
+        TextButton.icon(
+          onPressed: () => context.push(AppRoutes.privacy),
+          icon: const Icon(Icons.lock_outline),
+          label: const Text(AppStrings.privacyOpen),
+        ),
       ],
     );
   }

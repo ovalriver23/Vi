@@ -61,6 +61,26 @@ abstract final class AppStrings {
   static const settingsTitle = 'Settings';
   static const settingsTooltip = 'Settings';
 
+  static const privacyOpen = 'Privacy';
+  static const privacyTitle = 'Privacy';
+  static const privacyIntro =
+      'Vi keeps everything on your device and collects nothing.';
+  static const _privacyLocal =
+      'Your tasks, settings and chosen background stay in Vi’s private '
+      'storage on this device.';
+  static const _privacyNoServers =
+      'No account, no servers, no cloud, no analytics or tracking.';
+  static const _privacyPhoto =
+      'Photo access is used only to pick one background image, through the '
+      'system picker.';
+  static const _privacyDelete = 'Delete the app to remove all of its data.';
+  static const List<String> privacyPoints = [
+    _privacyLocal,
+    _privacyNoServers,
+    _privacyPhoto,
+    _privacyDelete,
+  ];
+
   static const previewTitle = 'Lock screen preview';
   static const previewButton = 'Preview lock screen';
 
