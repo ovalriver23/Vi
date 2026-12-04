@@ -23,6 +23,18 @@ class TaskRepository {
     );
   }
 
+  /// Reads the week's tasks once, in day-then-in-day order. Used by the
+  /// wallpaper generator, which renders on demand rather than watching.
+  Future<List<Task>> readWeek(LocalDate weekStart) async {
+    final end = weekStart.addDays(6);
+    final rows =
+        await (_db.select(_db.tasks)..where(
+              (t) => t.day.isBetweenValues(weekStart.toDbInt, end.toDbInt),
+            ))
+            .get();
+    return rows.map(_toDomain).toList()..sort(compareTasks);
+  }
+
   /// Streams one day's tasks in display order.
   Stream<List<Task>> watchDay(LocalDate day) {
     final query = _db.select(_db.tasks)

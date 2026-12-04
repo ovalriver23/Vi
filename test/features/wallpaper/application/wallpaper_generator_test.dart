@@ -28,7 +28,7 @@ void main() {
   const today = LocalDate(2026, 12, 4);
 
   WallpaperGenerator build() => WallpaperGenerator(
-    renderDay: (day) async {
+    renderDay: (day, today) async {
       renderCalls++;
       return Uint8List.fromList([1, 2, 3]);
     },
@@ -87,7 +87,7 @@ void main() {
   test('creates the folder if it does not exist yet', () async {
     final nested = Directory('${dir.path}/wallpapers');
     final generator = WallpaperGenerator(
-      renderDay: (_) async => Uint8List.fromList([1]),
+      renderDay: (_, _) async => Uint8List.fromList([1]),
       wallpapersDirectory: () async => nested,
       setter: setter,
     );

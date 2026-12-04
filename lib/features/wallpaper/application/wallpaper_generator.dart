@@ -19,9 +19,10 @@ class WallpaperGenerator {
     this.daysAhead = 7,
   });
 
-  /// Produces the PNG bytes for a given day's wallpaper. Injected so tests can
-  /// run the file logic without rasterizing anything.
-  final Future<Uint8List> Function(LocalDate day) renderDay;
+  /// Produces the PNG bytes for a day's wallpaper. The second argument is the
+  /// real today, so days before it can be dimmed. Injected so tests can run the
+  /// file logic without rasterizing anything.
+  final Future<Uint8List> Function(LocalDate day, LocalDate today) renderDay;
 
   /// Resolves (and is expected to create) the folder that holds the images.
   final Future<Directory> Function() wallpapersDirectory;
@@ -41,7 +42,7 @@ class WallpaperGenerator {
     for (var i = 0; i < daysAhead; i++) {
       final day = today.addDays(i);
       final file = File('${dir.path}/${day.toIso()}.png');
-      await file.writeAsBytes(await renderDay(day), flush: true);
+      await file.writeAsBytes(await renderDay(day, today), flush: true);
       keep.add(file.path);
     }
 
