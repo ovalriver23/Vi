@@ -610,15 +610,436 @@ class TasksCompanion extends UpdateCompanion<TaskRow> {
   }
 }
 
+class $WallpaperSettingsItemsTable extends WallpaperSettingsItems
+    with TableInfo<$WallpaperSettingsItemsTable, WallpaperSettingsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WallpaperSettingsItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _daysShownMeta = const VerificationMeta(
+    'daysShown',
+  );
+  @override
+  late final GeneratedColumn<int> daysShown = GeneratedColumn<int>(
+    'days_shown',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(7),
+  );
+  static const VerificationMeta _weekStartMeta = const VerificationMeta(
+    'weekStart',
+  );
+  @override
+  late final GeneratedColumn<int> weekStart = GeneratedColumn<int>(
+    'week_start',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(DateTime.monday),
+  );
+  static const VerificationMeta _backgroundPathMeta = const VerificationMeta(
+    'backgroundPath',
+  );
+  @override
+  late final GeneratedColumn<String> backgroundPath = GeneratedColumn<String>(
+    'background_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _textBrightnessMeta = const VerificationMeta(
+    'textBrightness',
+  );
+  @override
+  late final GeneratedColumn<int> textBrightness = GeneratedColumn<int>(
+    'text_brightness',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(2),
+  );
+  static const VerificationMeta _cardOpacityMeta = const VerificationMeta(
+    'cardOpacity',
+  );
+  @override
+  late final GeneratedColumn<double> cardOpacity = GeneratedColumn<double>(
+    'card_opacity',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.75),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    daysShown,
+    weekStart,
+    backgroundPath,
+    textBrightness,
+    cardOpacity,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wallpaper_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WallpaperSettingsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('days_shown')) {
+      context.handle(
+        _daysShownMeta,
+        daysShown.isAcceptableOrUnknown(data['days_shown']!, _daysShownMeta),
+      );
+    }
+    if (data.containsKey('week_start')) {
+      context.handle(
+        _weekStartMeta,
+        weekStart.isAcceptableOrUnknown(data['week_start']!, _weekStartMeta),
+      );
+    }
+    if (data.containsKey('background_path')) {
+      context.handle(
+        _backgroundPathMeta,
+        backgroundPath.isAcceptableOrUnknown(
+          data['background_path']!,
+          _backgroundPathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('text_brightness')) {
+      context.handle(
+        _textBrightnessMeta,
+        textBrightness.isAcceptableOrUnknown(
+          data['text_brightness']!,
+          _textBrightnessMeta,
+        ),
+      );
+    }
+    if (data.containsKey('card_opacity')) {
+      context.handle(
+        _cardOpacityMeta,
+        cardOpacity.isAcceptableOrUnknown(
+          data['card_opacity']!,
+          _cardOpacityMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WallpaperSettingsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WallpaperSettingsRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      daysShown: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days_shown'],
+      )!,
+      weekStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}week_start'],
+      )!,
+      backgroundPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}background_path'],
+      ),
+      textBrightness: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}text_brightness'],
+      )!,
+      cardOpacity: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}card_opacity'],
+      )!,
+    );
+  }
+
+  @override
+  $WallpaperSettingsItemsTable createAlias(String alias) {
+    return $WallpaperSettingsItemsTable(attachedDatabase, alias);
+  }
+}
+
+class WallpaperSettingsRow extends DataClass
+    implements Insertable<WallpaperSettingsRow> {
+  final int id;
+  final int daysShown;
+  final int weekStart;
+  final String? backgroundPath;
+  final int textBrightness;
+  final double cardOpacity;
+  const WallpaperSettingsRow({
+    required this.id,
+    required this.daysShown,
+    required this.weekStart,
+    this.backgroundPath,
+    required this.textBrightness,
+    required this.cardOpacity,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['days_shown'] = Variable<int>(daysShown);
+    map['week_start'] = Variable<int>(weekStart);
+    if (!nullToAbsent || backgroundPath != null) {
+      map['background_path'] = Variable<String>(backgroundPath);
+    }
+    map['text_brightness'] = Variable<int>(textBrightness);
+    map['card_opacity'] = Variable<double>(cardOpacity);
+    return map;
+  }
+
+  WallpaperSettingsItemsCompanion toCompanion(bool nullToAbsent) {
+    return WallpaperSettingsItemsCompanion(
+      id: Value(id),
+      daysShown: Value(daysShown),
+      weekStart: Value(weekStart),
+      backgroundPath: backgroundPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(backgroundPath),
+      textBrightness: Value(textBrightness),
+      cardOpacity: Value(cardOpacity),
+    );
+  }
+
+  factory WallpaperSettingsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WallpaperSettingsRow(
+      id: serializer.fromJson<int>(json['id']),
+      daysShown: serializer.fromJson<int>(json['daysShown']),
+      weekStart: serializer.fromJson<int>(json['weekStart']),
+      backgroundPath: serializer.fromJson<String?>(json['backgroundPath']),
+      textBrightness: serializer.fromJson<int>(json['textBrightness']),
+      cardOpacity: serializer.fromJson<double>(json['cardOpacity']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'daysShown': serializer.toJson<int>(daysShown),
+      'weekStart': serializer.toJson<int>(weekStart),
+      'backgroundPath': serializer.toJson<String?>(backgroundPath),
+      'textBrightness': serializer.toJson<int>(textBrightness),
+      'cardOpacity': serializer.toJson<double>(cardOpacity),
+    };
+  }
+
+  WallpaperSettingsRow copyWith({
+    int? id,
+    int? daysShown,
+    int? weekStart,
+    Value<String?> backgroundPath = const Value.absent(),
+    int? textBrightness,
+    double? cardOpacity,
+  }) => WallpaperSettingsRow(
+    id: id ?? this.id,
+    daysShown: daysShown ?? this.daysShown,
+    weekStart: weekStart ?? this.weekStart,
+    backgroundPath: backgroundPath.present
+        ? backgroundPath.value
+        : this.backgroundPath,
+    textBrightness: textBrightness ?? this.textBrightness,
+    cardOpacity: cardOpacity ?? this.cardOpacity,
+  );
+  WallpaperSettingsRow copyWithCompanion(WallpaperSettingsItemsCompanion data) {
+    return WallpaperSettingsRow(
+      id: data.id.present ? data.id.value : this.id,
+      daysShown: data.daysShown.present ? data.daysShown.value : this.daysShown,
+      weekStart: data.weekStart.present ? data.weekStart.value : this.weekStart,
+      backgroundPath: data.backgroundPath.present
+          ? data.backgroundPath.value
+          : this.backgroundPath,
+      textBrightness: data.textBrightness.present
+          ? data.textBrightness.value
+          : this.textBrightness,
+      cardOpacity: data.cardOpacity.present
+          ? data.cardOpacity.value
+          : this.cardOpacity,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WallpaperSettingsRow(')
+          ..write('id: $id, ')
+          ..write('daysShown: $daysShown, ')
+          ..write('weekStart: $weekStart, ')
+          ..write('backgroundPath: $backgroundPath, ')
+          ..write('textBrightness: $textBrightness, ')
+          ..write('cardOpacity: $cardOpacity')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    daysShown,
+    weekStart,
+    backgroundPath,
+    textBrightness,
+    cardOpacity,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WallpaperSettingsRow &&
+          other.id == this.id &&
+          other.daysShown == this.daysShown &&
+          other.weekStart == this.weekStart &&
+          other.backgroundPath == this.backgroundPath &&
+          other.textBrightness == this.textBrightness &&
+          other.cardOpacity == this.cardOpacity);
+}
+
+class WallpaperSettingsItemsCompanion
+    extends UpdateCompanion<WallpaperSettingsRow> {
+  final Value<int> id;
+  final Value<int> daysShown;
+  final Value<int> weekStart;
+  final Value<String?> backgroundPath;
+  final Value<int> textBrightness;
+  final Value<double> cardOpacity;
+  const WallpaperSettingsItemsCompanion({
+    this.id = const Value.absent(),
+    this.daysShown = const Value.absent(),
+    this.weekStart = const Value.absent(),
+    this.backgroundPath = const Value.absent(),
+    this.textBrightness = const Value.absent(),
+    this.cardOpacity = const Value.absent(),
+  });
+  WallpaperSettingsItemsCompanion.insert({
+    this.id = const Value.absent(),
+    this.daysShown = const Value.absent(),
+    this.weekStart = const Value.absent(),
+    this.backgroundPath = const Value.absent(),
+    this.textBrightness = const Value.absent(),
+    this.cardOpacity = const Value.absent(),
+  });
+  static Insertable<WallpaperSettingsRow> custom({
+    Expression<int>? id,
+    Expression<int>? daysShown,
+    Expression<int>? weekStart,
+    Expression<String>? backgroundPath,
+    Expression<int>? textBrightness,
+    Expression<double>? cardOpacity,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (daysShown != null) 'days_shown': daysShown,
+      if (weekStart != null) 'week_start': weekStart,
+      if (backgroundPath != null) 'background_path': backgroundPath,
+      if (textBrightness != null) 'text_brightness': textBrightness,
+      if (cardOpacity != null) 'card_opacity': cardOpacity,
+    });
+  }
+
+  WallpaperSettingsItemsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? daysShown,
+    Value<int>? weekStart,
+    Value<String?>? backgroundPath,
+    Value<int>? textBrightness,
+    Value<double>? cardOpacity,
+  }) {
+    return WallpaperSettingsItemsCompanion(
+      id: id ?? this.id,
+      daysShown: daysShown ?? this.daysShown,
+      weekStart: weekStart ?? this.weekStart,
+      backgroundPath: backgroundPath ?? this.backgroundPath,
+      textBrightness: textBrightness ?? this.textBrightness,
+      cardOpacity: cardOpacity ?? this.cardOpacity,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (daysShown.present) {
+      map['days_shown'] = Variable<int>(daysShown.value);
+    }
+    if (weekStart.present) {
+      map['week_start'] = Variable<int>(weekStart.value);
+    }
+    if (backgroundPath.present) {
+      map['background_path'] = Variable<String>(backgroundPath.value);
+    }
+    if (textBrightness.present) {
+      map['text_brightness'] = Variable<int>(textBrightness.value);
+    }
+    if (cardOpacity.present) {
+      map['card_opacity'] = Variable<double>(cardOpacity.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WallpaperSettingsItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('daysShown: $daysShown, ')
+          ..write('weekStart: $weekStart, ')
+          ..write('backgroundPath: $backgroundPath, ')
+          ..write('textBrightness: $textBrightness, ')
+          ..write('cardOpacity: $cardOpacity')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $TasksTable tasks = $TasksTable(this);
+  late final $WallpaperSettingsItemsTable wallpaperSettingsItems =
+      $WallpaperSettingsItemsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [tasks];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    tasks,
+    wallpaperSettingsItems,
+  ];
 }
 
 typedef $$TasksTableCreateCompanionBuilder = TasksCompanion Function({
@@ -920,10 +1341,265 @@ typedef $$TasksTableProcessedTableManager =
       TaskRow,
       PrefetchHooks Function()
     >;
+typedef $$WallpaperSettingsItemsTableCreateCompanionBuilder =
+    WallpaperSettingsItemsCompanion Function({
+      Value<int> id,
+      Value<int> daysShown,
+      Value<int> weekStart,
+      Value<String?> backgroundPath,
+      Value<int> textBrightness,
+      Value<double> cardOpacity,
+    });
+typedef $$WallpaperSettingsItemsTableUpdateCompanionBuilder =
+    WallpaperSettingsItemsCompanion Function({
+      Value<int> id,
+      Value<int> daysShown,
+      Value<int> weekStart,
+      Value<String?> backgroundPath,
+      Value<int> textBrightness,
+      Value<double> cardOpacity,
+    });
+
+class $$WallpaperSettingsItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $WallpaperSettingsItemsTable> {
+  $$WallpaperSettingsItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get daysShown => $composableBuilder(
+    column: $table.daysShown,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekStart => $composableBuilder(
+    column: $table.weekStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get backgroundPath => $composableBuilder(
+    column: $table.backgroundPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get textBrightness => $composableBuilder(
+    column: $table.textBrightness,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get cardOpacity => $composableBuilder(
+    column: $table.cardOpacity,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WallpaperSettingsItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WallpaperSettingsItemsTable> {
+  $$WallpaperSettingsItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get daysShown => $composableBuilder(
+    column: $table.daysShown,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekStart => $composableBuilder(
+    column: $table.weekStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get backgroundPath => $composableBuilder(
+    column: $table.backgroundPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get textBrightness => $composableBuilder(
+    column: $table.textBrightness,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get cardOpacity => $composableBuilder(
+    column: $table.cardOpacity,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WallpaperSettingsItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WallpaperSettingsItemsTable> {
+  $$WallpaperSettingsItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get daysShown =>
+      $composableBuilder(column: $table.daysShown, builder: (column) => column);
+
+  GeneratedColumn<int> get weekStart =>
+      $composableBuilder(column: $table.weekStart, builder: (column) => column);
+
+  GeneratedColumn<String> get backgroundPath => $composableBuilder(
+    column: $table.backgroundPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get textBrightness => $composableBuilder(
+    column: $table.textBrightness,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get cardOpacity => $composableBuilder(
+    column: $table.cardOpacity,
+    builder: (column) => column,
+  );
+}
+
+class $$WallpaperSettingsItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WallpaperSettingsItemsTable,
+          WallpaperSettingsRow,
+          $$WallpaperSettingsItemsTableFilterComposer,
+          $$WallpaperSettingsItemsTableOrderingComposer,
+          $$WallpaperSettingsItemsTableAnnotationComposer,
+          $$WallpaperSettingsItemsTableCreateCompanionBuilder,
+          $$WallpaperSettingsItemsTableUpdateCompanionBuilder,
+          (
+            WallpaperSettingsRow,
+            BaseReferences<
+              _$AppDatabase,
+              $WallpaperSettingsItemsTable,
+              WallpaperSettingsRow
+            >,
+          ),
+          WallpaperSettingsRow,
+          PrefetchHooks Function()
+        > {
+  $$WallpaperSettingsItemsTableTableManager(
+    _$AppDatabase db,
+    $WallpaperSettingsItemsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WallpaperSettingsItemsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$WallpaperSettingsItemsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$WallpaperSettingsItemsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> daysShown = const Value.absent(),
+                Value<int> weekStart = const Value.absent(),
+                Value<String?> backgroundPath = const Value.absent(),
+                Value<int> textBrightness = const Value.absent(),
+                Value<double> cardOpacity = const Value.absent(),
+              }) => WallpaperSettingsItemsCompanion(
+                id: id,
+                daysShown: daysShown,
+                weekStart: weekStart,
+                backgroundPath: backgroundPath,
+                textBrightness: textBrightness,
+                cardOpacity: cardOpacity,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> daysShown = const Value.absent(),
+                Value<int> weekStart = const Value.absent(),
+                Value<String?> backgroundPath = const Value.absent(),
+                Value<int> textBrightness = const Value.absent(),
+                Value<double> cardOpacity = const Value.absent(),
+              }) => WallpaperSettingsItemsCompanion.insert(
+                id: id,
+                daysShown: daysShown,
+                weekStart: weekStart,
+                backgroundPath: backgroundPath,
+                textBrightness: textBrightness,
+                cardOpacity: cardOpacity,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $WallpaperSettingsItemsTable,
+                    WallpaperSettingsRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WallpaperSettingsItemsTable,
+                    WallpaperSettingsRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WallpaperSettingsItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WallpaperSettingsItemsTable,
+      WallpaperSettingsRow,
+      $$WallpaperSettingsItemsTableFilterComposer,
+      $$WallpaperSettingsItemsTableOrderingComposer,
+      $$WallpaperSettingsItemsTableAnnotationComposer,
+      $$WallpaperSettingsItemsTableCreateCompanionBuilder,
+      $$WallpaperSettingsItemsTableUpdateCompanionBuilder,
+      (
+        WallpaperSettingsRow,
+        BaseReferences<
+          _$AppDatabase,
+          $WallpaperSettingsItemsTable,
+          WallpaperSettingsRow
+        >,
+      ),
+      WallpaperSettingsRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
   $$TasksTableTableManager get tasks =>
       $$TasksTableTableManager(_db, _db.tasks);
+  $$WallpaperSettingsItemsTableTableManager get wallpaperSettingsItems =>
+      $$WallpaperSettingsItemsTableTableManager(
+        _db,
+        _db.wallpaperSettingsItems,
+      );
 }

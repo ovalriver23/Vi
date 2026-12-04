@@ -26,7 +26,27 @@ class Tasks extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Tasks])
+/// The lock-screen settings, kept as a single row (id 0). The generated row
+/// class is `WallpaperSettingsRow`; the repository maps it to the domain
+/// `WallpaperSettings`. `textBrightness` is stored as the enum index.
+@DataClassName('WallpaperSettingsRow')
+class WallpaperSettingsItems extends Table {
+  IntColumn get id => integer().withDefault(const Constant(0))();
+  IntColumn get daysShown => integer().withDefault(const Constant(7))();
+  IntColumn get weekStart =>
+      integer().withDefault(const Constant(DateTime.monday))();
+  TextColumn get backgroundPath => text().nullable()();
+  IntColumn get textBrightness => integer().withDefault(const Constant(2))();
+  RealColumn get cardOpacity => real().withDefault(const Constant(0.75))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  String get tableName => 'wallpaper_settings';
+}
+
+@DriftDatabase(tables: [Tasks, WallpaperSettingsItems])
 class AppDatabase extends _$AppDatabase {
   /// Opens the on-device database file. Used by the app.
   new() : super(driftDatabase(name: 'vi'));
@@ -36,13 +56,16 @@ class AppDatabase extends _$AppDatabase {
   new forTesting(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
-      // No migrations yet. Each future schemaVersion bump adds its steps here.
+      // v2 added the wallpaper settings table.
+      if (from < 2) {
+        await m.createTable(wallpaperSettingsItems);
+      }
     },
   );
 }
