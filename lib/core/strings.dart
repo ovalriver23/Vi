@@ -60,5 +60,19 @@ abstract final class AppStrings {
 
   static const settingsTitle = 'Settings';
   static const settingsTooltip = 'Settings';
-  static const settingsComingSoon = 'Settings will live here.';
+
+  static const previewTitle = 'Lock screen preview';
+  static const previewButton = 'Preview lock screen';
+
+  static const backgroundSection = 'Background';
+  static const changeBackground = 'Change background';
+  static const backgroundSet = 'A background is set';
+  static const backgroundNotSet = 'No background chosen yet';
+
+  static const daysShownLabel = 'Days shown';
+  static const textColorLabel = 'Text color';
+  static const brightnessDark = 'Dark';
+  static const brightnessLight = 'Light';
+  static const brightnessAuto = 'Auto';
+  static const cardOpacityLabel = 'Card opacity';
 }
