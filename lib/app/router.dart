@@ -3,11 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:vi/features/settings/presentation/settings_screen.dart';
 import 'package:vi/features/tasks/presentation/plan_screen.dart';
 import 'package:vi/features/wallpaper/presentation/wallpaper_preview_screen.dart';
+import 'package:vi/features/wallpaper/presentation/wallpaper_setup_screen.dart';
 
 abstract final class AppRoutes {
   static const plan = '/';
   static const settings = '/settings';
   static const preview = '/preview';
+  static const setup = '/setup';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -25,6 +27,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.preview,
         builder: (context, state) => const WallpaperPreviewScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.setup,
+        builder: (context, state) => const WallpaperSetupScreen(),
       ),
     ],
   );

@@ -55,4 +55,4 @@ final class WallpaperGeneratorProvider
 }
 
 String _$wallpaperGeneratorHash() =>
-    r'e7a2d47a8f57fb714d9cae89b49732460a8ef242';
+    r'432925bd4b0347b1d9938eab08dfc7c3c8f24c6f';

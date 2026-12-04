@@ -1,9 +1,8 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:vi/features/tasks/presentation/task_providers.dart';
+import 'package:vi/features/wallpaper/application/wallpaper_files.dart';
 import 'package:vi/features/wallpaper/application/wallpaper_generator.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_layout.dart';
 import 'package:vi/features/wallpaper/platform/wallpaper_setter.dart';
@@ -24,10 +23,7 @@ WallpaperGenerator wallpaperGenerator(Ref ref) {
 
   return WallpaperGenerator(
     setter: const IosWallpaperSetter(),
-    wallpapersDirectory: () async {
-      final docs = await getApplicationDocumentsDirectory();
-      return Directory('${docs.path}/wallpapers');
-    },
+    wallpapersDirectory: wallpapersDirectory,
     renderDay: (day, today) async {
       final settings = await settingsRepo.read();
       final weekStart = day.startOfWeek(settings.weekStart);
