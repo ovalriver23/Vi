@@ -183,18 +183,18 @@ survives app restarts, all tests pass.
 
 ### Phase 2 — Wallpaper rendering (`phase-2-rendering`)
 
-- [ ] `WallpaperSettings` model, storage and repository
-- [ ] Background setup: pick image, crop to screen aspect ratio ("cover"), save
+- [x] `WallpaperSettings` model, storage and repository
+- [x] Background setup: pick image, crop to screen aspect ratio ("cover"), save
       a copy in app documents
-- [ ] Screen size helper: physical pixel size and pixel ratio of the device
-- [ ] `WallpaperPainter` following section 6
-- [ ] `WallpaperRenderer`: paints with `PictureRecorder` and exports a PNG of any
+- [x] Screen size helper: physical pixel size and pixel ratio of the device
+- [x] `WallpaperPainter` following section 6
+- [x] `WallpaperRenderer`: paints with `PictureRecorder` and exports a PNG of any
       size, without the image being on screen
-- [ ] Preview screen that shows the painter live with the current tasks
-- [ ] Settings: days shown (5–7), text brightness, card opacity, change background
-- [ ] Golden tests: small and large phone, 5 and 7 days, with completed tasks
+- [x] Preview screen that shows the painter live with the current tasks
+- [x] Settings: days shown (5–7), text brightness, card opacity, change background
+- [x] Golden tests: small and large phone, 5 and 7 days, with completed tasks
       and an overflowing day
-- [ ] Ask open questions 1, 3 and 4 and apply the answers
+- [x] Ask open questions 1, 3 and 4 and apply the answers
 
 Done when: the preview looks right, a PNG can be exported and inspected, goldens
 are committed.

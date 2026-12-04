@@ -30,5 +30,8 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
+      # Golden tests are excluded: they compare against PNGs rendered locally,
+      # and platform rendering differences would make them fail on CI. Run them
+      # locally with `flutter test --tags golden`.
       - name: Test
-        run: flutter test
+        run: flutter test --exclude-tags golden
