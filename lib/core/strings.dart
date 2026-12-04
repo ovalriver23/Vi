@@ -61,6 +61,24 @@ abstract final class AppStrings {
   static const settingsTitle = 'Settings';
   static const settingsTooltip = 'Settings';
 
+  static const onboardingWelcomeTitle = 'Your week, on your lock screen';
+  static const onboardingWelcomeBody =
+      'Add your tasks in Vi and see the whole week the moment you pick up your '
+      'phone — drawn on top of your own wallpaper.';
+  static const onboardingBackgroundTitle = 'Pick a background';
+  static const onboardingBackgroundBody =
+      'Choose one photo to sit behind your plan. It stays private on your '
+      'device; you can change it anytime in Settings.';
+  static const onboardingBackgroundDone = 'Background chosen';
+  static const onboardingSetupTitle = 'Finish on your iPhone';
+  static const onboardingSetupBody =
+      'iOS needs a one-time Shortcuts setup to apply the image. You can do it '
+      'now or later from Settings → Set up lock screen.';
+  static const onboardingNext = 'Next';
+  static const onboardingSkip = 'Skip';
+  static const onboardingStart = 'Get started';
+  static const onboardingOpenSetup = 'Open setup guide';
+
   static const privacyOpen = 'Privacy';
   static const privacyTitle = 'Privacy';
   static const privacyIntro =

@@ -37,6 +37,7 @@ class WallpaperSettingsRepository {
           backgroundPath: settings.backgroundPath,
           textBrightness: settings.textBrightness.index,
           cardOpacity: settings.cardOpacity,
+          onboardingDone: settings.onboardingDone,
         ),
       );
 
@@ -46,5 +47,6 @@ class WallpaperSettingsRepository {
     backgroundPath: row.backgroundPath,
     textBrightness: TextBrightness.values[row.textBrightness],
     cardOpacity: row.cardOpacity,
+    onboardingDone: row.onboardingDone,
   );
 }

@@ -20,7 +20,8 @@ mixin _$WallpaperSettings {
 /// this at Monday, but the model supports changing it.
  int get weekStart;/// Path to the cropped background copy in app documents, null until setup.
  String? get backgroundPath; TextBrightness get textBrightness;/// Card background opacity on the lock screen, 0–1.
- double get cardOpacity;
+ double get cardOpacity;/// True once the user has finished the first-launch onboarding.
+ bool get onboardingDone;
 /// Create a copy of WallpaperSettings
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +33,20 @@ $WallpaperSettingsCopyWith<WallpaperSettings> get copyWith => _$WallpaperSetting
 @override
 bool operator ==(Object other) {
   final _this = this as WallpaperSettings;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WallpaperSettings&&(identical(other.daysShown, _this.daysShown) || other.daysShown == _this.daysShown)&&(identical(other.weekStart, _this.weekStart) || other.weekStart == _this.weekStart)&&(identical(other.backgroundPath, _this.backgroundPath) || other.backgroundPath == _this.backgroundPath)&&(identical(other.textBrightness, _this.textBrightness) || other.textBrightness == _this.textBrightness)&&(identical(other.cardOpacity, _this.cardOpacity) || other.cardOpacity == _this.cardOpacity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WallpaperSettings&&(identical(other.daysShown, _this.daysShown) || other.daysShown == _this.daysShown)&&(identical(other.weekStart, _this.weekStart) || other.weekStart == _this.weekStart)&&(identical(other.backgroundPath, _this.backgroundPath) || other.backgroundPath == _this.backgroundPath)&&(identical(other.textBrightness, _this.textBrightness) || other.textBrightness == _this.textBrightness)&&(identical(other.cardOpacity, _this.cardOpacity) || other.cardOpacity == _this.cardOpacity)&&(identical(other.onboardingDone, _this.onboardingDone) || other.onboardingDone == _this.onboardingDone));
 }
 
 
 @override
 int get hashCode {
   final _this = this as WallpaperSettings;
-  return Object.hash(runtimeType,_this.daysShown,_this.weekStart,_this.backgroundPath,_this.textBrightness,_this.cardOpacity);
+  return Object.hash(runtimeType,_this.daysShown,_this.weekStart,_this.backgroundPath,_this.textBrightness,_this.cardOpacity,_this.onboardingDone);
 }
 
 @override
 String toString() {
   final _this = this as WallpaperSettings;
-  return 'WallpaperSettings(daysShown: ${_this.daysShown}, weekStart: ${_this.weekStart}, backgroundPath: ${_this.backgroundPath}, textBrightness: ${_this.textBrightness}, cardOpacity: ${_this.cardOpacity})';
+  return 'WallpaperSettings(daysShown: ${_this.daysShown}, weekStart: ${_this.weekStart}, backgroundPath: ${_this.backgroundPath}, textBrightness: ${_this.textBrightness}, cardOpacity: ${_this.cardOpacity}, onboardingDone: ${_this.onboardingDone})';
 }
 
 
@@ -56,7 +57,7 @@ abstract mixin class $WallpaperSettingsCopyWith<$Res>  {
   factory $WallpaperSettingsCopyWith(WallpaperSettings value, $Res Function(WallpaperSettings) _then) = _$WallpaperSettingsCopyWithImpl;
 @useResult
 $Res call({
- int daysShown, int weekStart, String? backgroundPath, TextBrightness textBrightness, double cardOpacity
+ int daysShown, int weekStart, String? backgroundPath, TextBrightness textBrightness, double cardOpacity, bool onboardingDone
 });
 
 
@@ -73,14 +74,15 @@ class _$WallpaperSettingsCopyWithImpl<$Res>
 
 /// Create a copy of WallpaperSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? daysShown = null,Object? weekStart = null,Object? backgroundPath = freezed,Object? textBrightness = null,Object? cardOpacity = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? daysShown = null,Object? weekStart = null,Object? backgroundPath = freezed,Object? textBrightness = null,Object? cardOpacity = null,Object? onboardingDone = null,}) {
   return _then(WallpaperSettings(
 daysShown: null == daysShown ? _self.daysShown : daysShown // ignore: cast_nullable_to_non_nullable
 as int,weekStart: null == weekStart ? _self.weekStart : weekStart // ignore: cast_nullable_to_non_nullable
 as int,backgroundPath: freezed == backgroundPath ? _self.backgroundPath : backgroundPath // ignore: cast_nullable_to_non_nullable
 as String?,textBrightness: null == textBrightness ? _self.textBrightness : textBrightness // ignore: cast_nullable_to_non_nullable
 as TextBrightness,cardOpacity: null == cardOpacity ? _self.cardOpacity : cardOpacity // ignore: cast_nullable_to_non_nullable
-as double,
+as double,onboardingDone: null == onboardingDone ? _self.onboardingDone : onboardingDone // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -165,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int daysShown,  int weekStart,  String? backgroundPath,  TextBrightness textBrightness,  double cardOpacity)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int daysShown,  int weekStart,  String? backgroundPath,  TextBrightness textBrightness,  double cardOpacity,  bool onboardingDone)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WallpaperSettings() when $default != null:
-return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textBrightness,_that.cardOpacity);case _:
+return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textBrightness,_that.cardOpacity,_that.onboardingDone);case _:
   return orElse();
 
 }
@@ -186,10 +188,10 @@ return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textB
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int daysShown,  int weekStart,  String? backgroundPath,  TextBrightness textBrightness,  double cardOpacity)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int daysShown,  int weekStart,  String? backgroundPath,  TextBrightness textBrightness,  double cardOpacity,  bool onboardingDone)  $default,) {final _that = this;
 switch (_that) {
 case _WallpaperSettings():
-return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textBrightness,_that.cardOpacity);case _:
+return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textBrightness,_that.cardOpacity,_that.onboardingDone);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +208,10 @@ return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textB
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int daysShown,  int weekStart,  String? backgroundPath,  TextBrightness textBrightness,  double cardOpacity)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int daysShown,  int weekStart,  String? backgroundPath,  TextBrightness textBrightness,  double cardOpacity,  bool onboardingDone)?  $default,) {final _that = this;
 switch (_that) {
 case _WallpaperSettings() when $default != null:
-return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textBrightness,_that.cardOpacity);case _:
+return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textBrightness,_that.cardOpacity,_that.onboardingDone);case _:
   return null;
 
 }
@@ -221,7 +223,7 @@ return $default(_that.daysShown,_that.weekStart,_that.backgroundPath,_that.textB
 
 
 class _WallpaperSettings extends WallpaperSettings {
-  const _WallpaperSettings({this.daysShown = 7, this.weekStart = DateTime.monday, this.backgroundPath, this.textBrightness = TextBrightness.auto, this.cardOpacity = 0.75}): super._();
+  const _WallpaperSettings({this.daysShown = 7, this.weekStart = DateTime.monday, this.backgroundPath, this.textBrightness = TextBrightness.auto, this.cardOpacity = 0.75, this.onboardingDone = false}): super._();
   
 
 /// Number of day columns, 5–7.
@@ -234,6 +236,8 @@ class _WallpaperSettings extends WallpaperSettings {
 @override@JsonKey() final  TextBrightness textBrightness;
 /// Card background opacity on the lock screen, 0–1.
 @override@JsonKey() final  double cardOpacity;
+/// True once the user has finished the first-launch onboarding.
+@override@JsonKey() final  bool onboardingDone;
 
 /// Create a copy of WallpaperSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -245,18 +249,18 @@ _$WallpaperSettingsCopyWith<_WallpaperSettings> get copyWith => __$WallpaperSett
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WallpaperSettings&&(identical(other.daysShown, daysShown) || other.daysShown == daysShown)&&(identical(other.weekStart, weekStart) || other.weekStart == weekStart)&&(identical(other.backgroundPath, backgroundPath) || other.backgroundPath == backgroundPath)&&(identical(other.textBrightness, textBrightness) || other.textBrightness == textBrightness)&&(identical(other.cardOpacity, cardOpacity) || other.cardOpacity == cardOpacity));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WallpaperSettings&&(identical(other.daysShown, daysShown) || other.daysShown == daysShown)&&(identical(other.weekStart, weekStart) || other.weekStart == weekStart)&&(identical(other.backgroundPath, backgroundPath) || other.backgroundPath == backgroundPath)&&(identical(other.textBrightness, textBrightness) || other.textBrightness == textBrightness)&&(identical(other.cardOpacity, cardOpacity) || other.cardOpacity == cardOpacity)&&(identical(other.onboardingDone, onboardingDone) || other.onboardingDone == onboardingDone));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,daysShown,weekStart,backgroundPath,textBrightness,cardOpacity);
+    return Object.hash(runtimeType,daysShown,weekStart,backgroundPath,textBrightness,cardOpacity,onboardingDone);
 }
 
 @override
 String toString() {
-    return 'WallpaperSettings(daysShown: $daysShown, weekStart: $weekStart, backgroundPath: $backgroundPath, textBrightness: $textBrightness, cardOpacity: $cardOpacity)';
+    return 'WallpaperSettings(daysShown: $daysShown, weekStart: $weekStart, backgroundPath: $backgroundPath, textBrightness: $textBrightness, cardOpacity: $cardOpacity, onboardingDone: $onboardingDone)';
 }
 
 
@@ -267,7 +271,7 @@ abstract mixin class _$WallpaperSettingsCopyWith<$Res> implements $WallpaperSett
   factory _$WallpaperSettingsCopyWith(_WallpaperSettings value, $Res Function(_WallpaperSettings) _then) = __$WallpaperSettingsCopyWithImpl;
 @override @useResult
 $Res call({
- int daysShown, int weekStart, String? backgroundPath, TextBrightness textBrightness, double cardOpacity
+ int daysShown, int weekStart, String? backgroundPath, TextBrightness textBrightness, double cardOpacity, bool onboardingDone
 });
 
 
@@ -284,14 +288,15 @@ class __$WallpaperSettingsCopyWithImpl<$Res>
 
 /// Create a copy of WallpaperSettings
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? daysShown = null,Object? weekStart = null,Object? backgroundPath = freezed,Object? textBrightness = null,Object? cardOpacity = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? daysShown = null,Object? weekStart = null,Object? backgroundPath = freezed,Object? textBrightness = null,Object? cardOpacity = null,Object? onboardingDone = null,}) {
   return _then(_WallpaperSettings(
 daysShown: null == daysShown ? _self.daysShown : daysShown // ignore: cast_nullable_to_non_nullable
 as int,weekStart: null == weekStart ? _self.weekStart : weekStart // ignore: cast_nullable_to_non_nullable
 as int,backgroundPath: freezed == backgroundPath ? _self.backgroundPath : backgroundPath // ignore: cast_nullable_to_non_nullable
 as String?,textBrightness: null == textBrightness ? _self.textBrightness : textBrightness // ignore: cast_nullable_to_non_nullable
 as TextBrightness,cardOpacity: null == cardOpacity ? _self.cardOpacity : cardOpacity // ignore: cast_nullable_to_non_nullable
-as double,
+as double,onboardingDone: null == onboardingDone ? _self.onboardingDone : onboardingDone // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

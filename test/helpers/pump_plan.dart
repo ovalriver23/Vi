@@ -6,6 +6,8 @@ import 'package:vi/app/app.dart';
 import 'package:vi/features/tasks/data/app_database.dart';
 import 'package:vi/features/tasks/data/task_repository.dart';
 import 'package:vi/features/tasks/presentation/task_providers.dart';
+import 'package:vi/features/wallpaper/domain/wallpaper_settings.dart';
+import 'package:vi/features/wallpaper/domain/wallpaper_settings_repository.dart';
 
 /// Advances the UI with a bounded number of frames.
 ///
@@ -33,6 +35,10 @@ Future<TaskRepository> pumpPlanApp(WidgetTester tester) async {
   // accidental double-open the warning is meant to catch.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   final db = AppDatabase.forTesting(NativeDatabase.memory());
+  // These tests start past onboarding, on the plan screen.
+  await WallpaperSettingsRepository(db)
+      .save(const WallpaperSettings(onboardingDone: true));
+
   final container = ProviderContainer(
     overrides: [appDatabaseProvider.overrideWithValue(db)],
   );

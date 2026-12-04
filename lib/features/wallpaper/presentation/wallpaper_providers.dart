@@ -79,6 +79,9 @@ class WallpaperSettingsActions {
   Future<void> setCardOpacity(double opacity) =>
       _update((s) => s.copyWith(cardOpacity: opacity));
 
+  Future<void> completeOnboarding() =>
+      _update((s) => s.copyWith(onboardingDone: true));
+
   /// Picks a new background and saves its path. No-op if the user cancels.
   Future<void> changeBackground(Size pixelSize) async {
     final path = await _backgrounds.pickAndSave(pixelSize: pixelSize);

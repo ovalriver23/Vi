@@ -38,6 +38,8 @@ class WallpaperSettingsItems extends Table {
   TextColumn get backgroundPath => text().nullable()();
   IntColumn get textBrightness => integer().withDefault(const Constant(2))();
   RealColumn get cardOpacity => real().withDefault(const Constant(0.75))();
+  BoolColumn get onboardingDone =>
+      boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -56,7 +58,7 @@ class AppDatabase extends _$AppDatabase {
   new forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -65,6 +67,13 @@ class AppDatabase extends _$AppDatabase {
       // v2 added the wallpaper settings table.
       if (from < 2) {
         await m.createTable(wallpaperSettingsItems);
+      }
+      // v3 added the onboarding flag to the settings row.
+      if (from < 3) {
+        await m.addColumn(
+          wallpaperSettingsItems,
+          wallpaperSettingsItems.onboardingDone,
+        );
       }
     },
   );
