@@ -685,6 +685,21 @@ class $WallpaperSettingsItemsTable extends WallpaperSettingsItems
     requiredDuringInsert: false,
     defaultValue: const Constant(0.75),
   );
+  static const VerificationMeta _onboardingDoneMeta = const VerificationMeta(
+    'onboardingDone',
+  );
+  @override
+  late final GeneratedColumn<bool> onboardingDone = GeneratedColumn<bool>(
+    'onboarding_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("onboarding_done" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -693,6 +708,7 @@ class $WallpaperSettingsItemsTable extends WallpaperSettingsItems
     backgroundPath,
     textBrightness,
     cardOpacity,
+    onboardingDone,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -748,6 +764,15 @@ class $WallpaperSettingsItemsTable extends WallpaperSettingsItems
         ),
       );
     }
+    if (data.containsKey('onboarding_done')) {
+      context.handle(
+        _onboardingDoneMeta,
+        onboardingDone.isAcceptableOrUnknown(
+          data['onboarding_done']!,
+          _onboardingDoneMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -781,6 +806,10 @@ class $WallpaperSettingsItemsTable extends WallpaperSettingsItems
         DriftSqlType.double,
         data['${effectivePrefix}card_opacity'],
       )!,
+      onboardingDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}onboarding_done'],
+      )!,
     );
   }
 
@@ -798,6 +827,7 @@ class WallpaperSettingsRow extends DataClass
   final String? backgroundPath;
   final int textBrightness;
   final double cardOpacity;
+  final bool onboardingDone;
   const WallpaperSettingsRow({
     required this.id,
     required this.daysShown,
@@ -805,6 +835,7 @@ class WallpaperSettingsRow extends DataClass
     this.backgroundPath,
     required this.textBrightness,
     required this.cardOpacity,
+    required this.onboardingDone,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -817,6 +848,7 @@ class WallpaperSettingsRow extends DataClass
     }
     map['text_brightness'] = Variable<int>(textBrightness);
     map['card_opacity'] = Variable<double>(cardOpacity);
+    map['onboarding_done'] = Variable<bool>(onboardingDone);
     return map;
   }
 
@@ -830,6 +862,7 @@ class WallpaperSettingsRow extends DataClass
           : Value(backgroundPath),
       textBrightness: Value(textBrightness),
       cardOpacity: Value(cardOpacity),
+      onboardingDone: Value(onboardingDone),
     );
   }
 
@@ -845,6 +878,7 @@ class WallpaperSettingsRow extends DataClass
       backgroundPath: serializer.fromJson<String?>(json['backgroundPath']),
       textBrightness: serializer.fromJson<int>(json['textBrightness']),
       cardOpacity: serializer.fromJson<double>(json['cardOpacity']),
+      onboardingDone: serializer.fromJson<bool>(json['onboardingDone']),
     );
   }
   @override
@@ -857,6 +891,7 @@ class WallpaperSettingsRow extends DataClass
       'backgroundPath': serializer.toJson<String?>(backgroundPath),
       'textBrightness': serializer.toJson<int>(textBrightness),
       'cardOpacity': serializer.toJson<double>(cardOpacity),
+      'onboardingDone': serializer.toJson<bool>(onboardingDone),
     };
   }
 
@@ -867,6 +902,7 @@ class WallpaperSettingsRow extends DataClass
     Value<String?> backgroundPath = const Value.absent(),
     int? textBrightness,
     double? cardOpacity,
+    bool? onboardingDone,
   }) => WallpaperSettingsRow(
     id: id ?? this.id,
     daysShown: daysShown ?? this.daysShown,
@@ -876,6 +912,7 @@ class WallpaperSettingsRow extends DataClass
         : this.backgroundPath,
     textBrightness: textBrightness ?? this.textBrightness,
     cardOpacity: cardOpacity ?? this.cardOpacity,
+    onboardingDone: onboardingDone ?? this.onboardingDone,
   );
   WallpaperSettingsRow copyWithCompanion(WallpaperSettingsItemsCompanion data) {
     return WallpaperSettingsRow(
@@ -891,6 +928,9 @@ class WallpaperSettingsRow extends DataClass
       cardOpacity: data.cardOpacity.present
           ? data.cardOpacity.value
           : this.cardOpacity,
+      onboardingDone: data.onboardingDone.present
+          ? data.onboardingDone.value
+          : this.onboardingDone,
     );
   }
 
@@ -902,7 +942,8 @@ class WallpaperSettingsRow extends DataClass
           ..write('weekStart: $weekStart, ')
           ..write('backgroundPath: $backgroundPath, ')
           ..write('textBrightness: $textBrightness, ')
-          ..write('cardOpacity: $cardOpacity')
+          ..write('cardOpacity: $cardOpacity, ')
+          ..write('onboardingDone: $onboardingDone')
           ..write(')'))
         .toString();
   }
@@ -915,6 +956,7 @@ class WallpaperSettingsRow extends DataClass
     backgroundPath,
     textBrightness,
     cardOpacity,
+    onboardingDone,
   );
   @override
   bool operator ==(Object other) =>
@@ -925,7 +967,8 @@ class WallpaperSettingsRow extends DataClass
           other.weekStart == this.weekStart &&
           other.backgroundPath == this.backgroundPath &&
           other.textBrightness == this.textBrightness &&
-          other.cardOpacity == this.cardOpacity);
+          other.cardOpacity == this.cardOpacity &&
+          other.onboardingDone == this.onboardingDone);
 }
 
 class WallpaperSettingsItemsCompanion
@@ -936,6 +979,7 @@ class WallpaperSettingsItemsCompanion
   final Value<String?> backgroundPath;
   final Value<int> textBrightness;
   final Value<double> cardOpacity;
+  final Value<bool> onboardingDone;
   const WallpaperSettingsItemsCompanion({
     this.id = const Value.absent(),
     this.daysShown = const Value.absent(),
@@ -943,6 +987,7 @@ class WallpaperSettingsItemsCompanion
     this.backgroundPath = const Value.absent(),
     this.textBrightness = const Value.absent(),
     this.cardOpacity = const Value.absent(),
+    this.onboardingDone = const Value.absent(),
   });
   WallpaperSettingsItemsCompanion.insert({
     this.id = const Value.absent(),
@@ -951,6 +996,7 @@ class WallpaperSettingsItemsCompanion
     this.backgroundPath = const Value.absent(),
     this.textBrightness = const Value.absent(),
     this.cardOpacity = const Value.absent(),
+    this.onboardingDone = const Value.absent(),
   });
   static Insertable<WallpaperSettingsRow> custom({
     Expression<int>? id,
@@ -959,6 +1005,7 @@ class WallpaperSettingsItemsCompanion
     Expression<String>? backgroundPath,
     Expression<int>? textBrightness,
     Expression<double>? cardOpacity,
+    Expression<bool>? onboardingDone,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -967,6 +1014,7 @@ class WallpaperSettingsItemsCompanion
       if (backgroundPath != null) 'background_path': backgroundPath,
       if (textBrightness != null) 'text_brightness': textBrightness,
       if (cardOpacity != null) 'card_opacity': cardOpacity,
+      if (onboardingDone != null) 'onboarding_done': onboardingDone,
     });
   }
 
@@ -977,6 +1025,7 @@ class WallpaperSettingsItemsCompanion
     Value<String?>? backgroundPath,
     Value<int>? textBrightness,
     Value<double>? cardOpacity,
+    Value<bool>? onboardingDone,
   }) {
     return WallpaperSettingsItemsCompanion(
       id: id ?? this.id,
@@ -985,6 +1034,7 @@ class WallpaperSettingsItemsCompanion
       backgroundPath: backgroundPath ?? this.backgroundPath,
       textBrightness: textBrightness ?? this.textBrightness,
       cardOpacity: cardOpacity ?? this.cardOpacity,
+      onboardingDone: onboardingDone ?? this.onboardingDone,
     );
   }
 
@@ -1009,6 +1059,9 @@ class WallpaperSettingsItemsCompanion
     if (cardOpacity.present) {
       map['card_opacity'] = Variable<double>(cardOpacity.value);
     }
+    if (onboardingDone.present) {
+      map['onboarding_done'] = Variable<bool>(onboardingDone.value);
+    }
     return map;
   }
 
@@ -1020,7 +1073,8 @@ class WallpaperSettingsItemsCompanion
           ..write('weekStart: $weekStart, ')
           ..write('backgroundPath: $backgroundPath, ')
           ..write('textBrightness: $textBrightness, ')
-          ..write('cardOpacity: $cardOpacity')
+          ..write('cardOpacity: $cardOpacity, ')
+          ..write('onboardingDone: $onboardingDone')
           ..write(')'))
         .toString();
   }
@@ -1349,6 +1403,7 @@ typedef $$WallpaperSettingsItemsTableCreateCompanionBuilder =
       Value<String?> backgroundPath,
       Value<int> textBrightness,
       Value<double> cardOpacity,
+      Value<bool> onboardingDone,
     });
 typedef $$WallpaperSettingsItemsTableUpdateCompanionBuilder =
     WallpaperSettingsItemsCompanion Function({
@@ -1358,6 +1413,7 @@ typedef $$WallpaperSettingsItemsTableUpdateCompanionBuilder =
       Value<String?> backgroundPath,
       Value<int> textBrightness,
       Value<double> cardOpacity,
+      Value<bool> onboardingDone,
     });
 
 class $$WallpaperSettingsItemsTableFilterComposer
@@ -1396,6 +1452,11 @@ class $$WallpaperSettingsItemsTableFilterComposer
 
   ColumnFilters<double> get cardOpacity => $composableBuilder(
     column: $table.cardOpacity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get onboardingDone => $composableBuilder(
+    column: $table.onboardingDone,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1438,6 +1499,11 @@ class $$WallpaperSettingsItemsTableOrderingComposer
     column: $table.cardOpacity,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get onboardingDone => $composableBuilder(
+    column: $table.onboardingDone,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$WallpaperSettingsItemsTableAnnotationComposer
@@ -1470,6 +1536,11 @@ class $$WallpaperSettingsItemsTableAnnotationComposer
 
   GeneratedColumn<double> get cardOpacity => $composableBuilder(
     column: $table.cardOpacity,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get onboardingDone => $composableBuilder(
+    column: $table.onboardingDone,
     builder: (column) => column,
   );
 }
@@ -1526,6 +1597,7 @@ class $$WallpaperSettingsItemsTableTableManager
                 Value<String?> backgroundPath = const Value.absent(),
                 Value<int> textBrightness = const Value.absent(),
                 Value<double> cardOpacity = const Value.absent(),
+                Value<bool> onboardingDone = const Value.absent(),
               }) => WallpaperSettingsItemsCompanion(
                 id: id,
                 daysShown: daysShown,
@@ -1533,6 +1605,7 @@ class $$WallpaperSettingsItemsTableTableManager
                 backgroundPath: backgroundPath,
                 textBrightness: textBrightness,
                 cardOpacity: cardOpacity,
+                onboardingDone: onboardingDone,
               ),
           createCompanionCallback:
               ({
@@ -1542,6 +1615,7 @@ class $$WallpaperSettingsItemsTableTableManager
                 Value<String?> backgroundPath = const Value.absent(),
                 Value<int> textBrightness = const Value.absent(),
                 Value<double> cardOpacity = const Value.absent(),
+                Value<bool> onboardingDone = const Value.absent(),
               }) => WallpaperSettingsItemsCompanion.insert(
                 id: id,
                 daysShown: daysShown,
@@ -1549,6 +1623,7 @@ class $$WallpaperSettingsItemsTableTableManager
                 backgroundPath: backgroundPath,
                 textBrightness: textBrightness,
                 cardOpacity: cardOpacity,
+                onboardingDone: onboardingDone,
               ),
           withReferenceMapper: (p0) => p0
               .map(

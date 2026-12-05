@@ -33,6 +33,9 @@ abstract class WallpaperSettings with _$WallpaperSettings {
 
     /// Card background opacity on the lock screen, 0–1.
     @Default(0.75) double cardOpacity,
+
+    /// True once the user has finished the first-launch onboarding.
+    @Default(false) bool onboardingDone,
   }) = _WallpaperSettings;
 
   const new _();

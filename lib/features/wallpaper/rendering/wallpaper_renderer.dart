@@ -26,6 +26,7 @@ class WallpaperRenderer {
     required Size pixelSize,
     required double pixelRatio,
     required WallpaperPlatform platform,
+    required List<String> weekdayLabels,
   }) async {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
@@ -41,6 +42,7 @@ class WallpaperRenderer {
       textBrightness: resolveBrightness(settings.textBrightness),
       platform: platform,
       pixelRatio: pixelRatio,
+      weekdayLabels: weekdayLabels,
     ).paint(canvas, pixelSize);
 
     final picture = recorder.endRecording();

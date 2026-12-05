@@ -2,8 +2,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vi/core/calendar_names.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/core/local_date.dart';
-import 'package:vi/core/strings.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_layout.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_settings.dart';
@@ -25,7 +26,7 @@ class WallpaperPreviewScreen extends ConsumerWidget {
     final background = ref.watch(backgroundImageProvider).asData?.value;
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.previewTitle)),
+      appBar: AppBar(title: Text(context.l10n.previewTitle)),
       body: settingsAsync.when(
         data: (settings) =>
             _Preview(settings: settings, tasks: tasks, background: background),
@@ -74,6 +75,9 @@ class _Preview extends StatelessWidget {
                   textBrightness: resolveBrightness(settings.textBrightness),
                   platform: WallpaperPlatform.ios,
                   pixelRatio: metrics.pixelRatio,
+                  weekdayLabels: weekdaysShort(
+                    Localizations.localeOf(context).languageCode,
+                  ),
                 ),
               ),
             ),

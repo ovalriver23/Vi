@@ -245,13 +245,18 @@ few seconds, and the highlighted day moves after midnight without opening the ap
 
 ### Phase 5 — Polish and release prep (`phase-5-polish`)
 
-- [ ] First-launch onboarding: what Vi does → pick background → platform setup
-- [ ] App icon and splash screen
-- [ ] Localization: Turkish and English (per open question 5)
+- [x] First-launch onboarding: what Vi does → pick background → platform setup
+- [x] App icon and splash screen — `flutter_launcher_icons` / `flutter_native_splash`
+      configured; drop `assets/icon/vi_icon.png` and run the generators
+- [x] Localization: Turkish and English (per open question 5) — gen-l10n ARB,
+      follows the device locale
 - [ ] Accessibility pass: text scaling in the app, contrast checks
-- [ ] Privacy text for photo access; privacy policy page
-- [ ] Store listing texts and screenshots
-- [ ] Release builds and signing (keystore kept out of git)
+- [x] Privacy text for photo access; privacy policy page — `Info.plist`,
+      in-app privacy page, and `docs/PRIVACY.md`
+- [x] Store listing texts (EN + TR) in `docs/STORE_LISTING.md`; screenshots
+      still to be captured on a device/simulator
+- [ ] Release builds and signing — steps in `docs/RELEASE.md`; needs an Apple
+      Developer account
 
 ## 8. Later (not in version 1)
 
@@ -285,6 +290,11 @@ Record every change to this plan here, with the date and a one-line reason.
   `WallpaperGenerator`, triggers, setup guide and the Swift App Intent are all
   written. The Swift file is not yet in the Xcode target and nothing is verified
   on hardware; `docs/IOS_SETUP.md` lists the remaining device steps.
+- 2026-12-05 — Open question 5 answered: the app ships in both Turkish and
+  English and follows the device locale (Turkish phone → Turkish, otherwise
+  English). Implemented with `flutter gen-l10n`; wallpaper day/month names live
+  in `core/calendar_names.dart` so the context-free painter and generator can
+  still localize.
 - 2026-12-04 — Open questions 1, 3, 4 answered for the wallpaper layout:
   (1) when fewer than 7 days are shown they are Monday-fixed (5 = Mon–Fri,
   6 = Mon–Sat); (3) at most 5 task cards per day column, then a "+N" label;

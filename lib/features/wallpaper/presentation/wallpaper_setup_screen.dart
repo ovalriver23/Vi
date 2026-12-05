@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vi/core/strings.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/features/wallpaper/presentation/wallpaper_providers.dart';
 import 'package:vi/features/wallpaper/rendering/screen_metrics.dart';
 
@@ -15,52 +15,45 @@ class WallpaperSetupScreen extends ConsumerWidget {
         ref.watch(wallpaperSettingsProvider).asData?.value.hasBackground ??
         false;
     final ready = ref.watch(todayWallpaperReadyProvider);
+    final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.setupTitle)),
+      appBar: AppBar(title: Text(l10n.setupTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(AppStrings.setupIntro),
+          Text(l10n.setupIntro),
           const SizedBox(height: 16),
           if (!hasBackground) ...[
             _Banner(
-              message: AppStrings.setupNoBackground,
+              message: l10n.setupNoBackground,
               tone: _Tone.warning,
               action: TextButton(
                 onPressed: () => ref
                     .read(wallpaperSettingsActionsProvider)
                     .changeBackground(ScreenMetrics.of(context).physicalSize),
-                child: const Text(AppStrings.changeBackground),
+                child: Text(l10n.changeBackground),
               ),
             ),
             const SizedBox(height: 16),
           ],
-          const _StepCard(
-            title: AppStrings.setupStep1Title,
-            body: AppStrings.setupStep1Body,
-          ),
+          _StepCard(title: l10n.setupStep1Title, body: l10n.setupStep1Body),
           const SizedBox(height: 12),
-          const _StepCard(
-            title: AppStrings.setupStep2Title,
-            body: AppStrings.setupStep2Body,
-          ),
+          _StepCard(title: l10n.setupStep2Title, body: l10n.setupStep2Body),
           const SizedBox(height: 24),
           FilledButton.icon(
             onPressed: () => ref.invalidate(todayWallpaperReadyProvider),
             icon: const Icon(Icons.check_circle_outline),
-            label: const Text(AppStrings.setupTest),
+            label: Text(l10n.setupTest),
           ),
           const SizedBox(height: 12),
           switch (ready) {
             AsyncData(:final value) => _Banner(
-              message: value
-                  ? AppStrings.setupTestReady
-                  : AppStrings.setupTestMissing,
+              message: value ? l10n.setupTestReady : l10n.setupTestMissing,
               tone: value ? _Tone.success : _Tone.warning,
             ),
-            AsyncError() => const _Banner(
-              message: AppStrings.setupTestMissing,
+            AsyncError() => _Banner(
+              message: l10n.setupTestMissing,
               tone: _Tone.warning,
             ),
             _ => const SizedBox(height: 16),

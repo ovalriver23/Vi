@@ -3,9 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vi/app/palette.dart';
 import 'package:vi/app/router.dart';
+import 'package:vi/core/calendar_names.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/core/local_date.dart';
 import 'package:vi/core/minutes.dart';
-import 'package:vi/core/strings.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/tasks/presentation/task_actions.dart';
 import 'package:vi/features/tasks/presentation/task_edit_sheet.dart';
@@ -26,6 +27,8 @@ class PlanScreen extends ConsumerWidget {
     final daysWithTasks = {for (final t in tasks) t.day};
     final controller = ref.read(selectedDayProvider.notifier);
     final actions = ref.read(taskActionsProvider);
+    final l10n = context.l10n;
+    final languageCode = Localizations.localeOf(context).languageCode;
 
     Future<void> deleteWithUndo(Task task) async {
       await actions.delete(task.id);
@@ -34,9 +37,9 @@ class PlanScreen extends ConsumerWidget {
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: const Text(AppStrings.taskDeleted),
+            content: Text(l10n.taskDeleted),
             action: SnackBarAction(
-              label: AppStrings.undo,
+              label: l10n.undo,
               onPressed: () => actions.restore(task),
             ),
           ),
@@ -45,21 +48,23 @@ class PlanScreen extends ConsumerWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        tooltip: AppStrings.addTask,
+        tooltip: l10n.addTask,
         onPressed: () => TaskEditSheet.show(context, day: selectedDay),
         child: const Icon(Icons.add),
       ),
       appBar: AppBar(
-        title: Text(AppStrings.monthYear(selectedDay.month, selectedDay.year)),
+        title: Text(
+          monthYear(selectedDay.month, selectedDay.year, languageCode),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.today_outlined),
-            tooltip: AppStrings.jumpToToday,
+            tooltip: l10n.jumpToToday,
             onPressed: controller.goToToday,
           ),
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            tooltip: AppStrings.settingsTooltip,
+            tooltip: l10n.settingsTooltip,
             onPressed: () => context.push(AppRoutes.settings),
           ),
         ],
@@ -117,6 +122,7 @@ class _WeekStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final days = [for (var i = 0; i < 7; i++) weekStart.addDays(i)];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
@@ -124,7 +130,7 @@ class _WeekStrip extends StatelessWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.chevron_left),
-            tooltip: AppStrings.previousWeek,
+            tooltip: l10n.previousWeek,
             onPressed: onPrevious,
           ),
           for (final day in days)
@@ -139,7 +145,7 @@ class _WeekStrip extends StatelessWidget {
             ),
           IconButton(
             icon: const Icon(Icons.chevron_right),
-            tooltip: AppStrings.nextWeek,
+            tooltip: l10n.nextWeek,
             onPressed: onNext,
           ),
         ],
@@ -179,7 +185,9 @@ class _DayCell extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              AppStrings.weekdaysShort[day.weekday - 1],
+              weekdaysShort(
+                Localizations.localeOf(context).languageCode,
+              )[day.weekday - 1],
               style: TextStyle(fontSize: 12, color: labelColor),
             ),
             const SizedBox(height: 4),
@@ -349,16 +357,17 @@ class _EmptyDay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(AppStrings.planEmpty, style: textTheme.titleMedium),
+            Text(l10n.planEmpty, style: textTheme.titleMedium),
             const SizedBox(height: 8),
             Text(
-              AppStrings.planEmptyHint,
+              l10n.planEmptyHint,
               style: textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),

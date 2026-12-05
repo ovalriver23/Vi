@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vi/core/calendar_names.dart';
 import 'package:vi/core/local_date.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_layout.dart';
@@ -37,6 +38,7 @@ void main() {
         pixelSize: const Size(300, 650),
         pixelRatio: 2,
         platform: WallpaperPlatform.ios,
+        weekdayLabels: weekdaysShort('en'),
       );
 
       // Valid, non-trivial PNG.
