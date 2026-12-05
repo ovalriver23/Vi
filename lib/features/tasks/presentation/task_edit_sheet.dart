@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vi/app/palette.dart';
+import 'package:vi/core/calendar_names.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/core/local_date.dart';
 import 'package:vi/core/minutes.dart';
-import 'package:vi/core/strings.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/tasks/presentation/task_actions.dart';
 
@@ -106,11 +107,11 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
   Future<void> _submit() async {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _titleError = AppStrings.taskTitleRequired);
+      setState(() => _titleError = context.l10n.taskTitleRequired);
       return;
     }
     if (!Minutes.isValidRange(_startMinute, _endMinute)) {
-      setState(() => _timeError = AppStrings.endBeforeStart);
+      setState(() => _timeError = context.l10n.endBeforeStart);
       return;
     }
 
@@ -147,6 +148,7 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -158,16 +160,14 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    _isEditing
-                        ? AppStrings.editTaskTitle
-                        : AppStrings.newTaskTitle,
+                    _isEditing ? l10n.editTaskTitle : l10n.newTaskTitle,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
                 if (_isEditing)
                   IconButton(
                     icon: const Icon(Icons.delete_outline),
-                    tooltip: AppStrings.delete,
+                    tooltip: l10n.delete,
                     onPressed: _delete,
                   ),
               ],
@@ -178,8 +178,8 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
               autofocus: !_isEditing,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                labelText: AppStrings.taskTitleLabel,
-                hintText: AppStrings.taskTitleHint,
+                labelText: l10n.taskTitleLabel,
+                hintText: l10n.taskTitleHint,
                 errorText: _titleError,
               ),
               onChanged: (_) {
@@ -206,10 +206,7 @@ class _TaskEditSheetState extends ConsumerState<TaskEditSheet> {
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
-              child: FilledButton(
-                onPressed: _submit,
-                child: const Text(AppStrings.save),
-              ),
+              child: FilledButton(onPressed: _submit, child: Text(l10n.save)),
             ),
           ],
         ),
@@ -226,8 +223,9 @@ class _DayField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final weekday = AppStrings.weekdaysShort[day.weekday - 1];
-    final month = AppStrings.months[day.month - 1];
+    final code = Localizations.localeOf(context).languageCode;
+    final weekday = weekdaysShort(code)[day.weekday - 1];
+    final month = monthNames(code)[day.month - 1];
     return OutlinedButton.icon(
       onPressed: onTap,
       icon: const Icon(Icons.calendar_today_outlined),
@@ -255,6 +253,7 @@ class _TimeFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final hasTime = startMinute != null || endMinute != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +265,7 @@ class _TimeFields extends StatelessWidget {
                 onPressed: onPickStart,
                 child: Text(
                   startMinute == null
-                      ? AppStrings.startTimeLabel
+                      ? l10n.startTimeLabel
                       : Minutes.format(startMinute!),
                 ),
               ),
@@ -278,7 +277,7 @@ class _TimeFields extends StatelessWidget {
                 onPressed: startMinute == null ? null : onPickEnd,
                 child: Text(
                   endMinute == null
-                      ? AppStrings.endTimeLabel
+                      ? l10n.endTimeLabel
                       : Minutes.format(endMinute!),
                 ),
               ),
@@ -286,7 +285,7 @@ class _TimeFields extends StatelessWidget {
             if (hasTime)
               IconButton(
                 icon: const Icon(Icons.clear),
-                tooltip: AppStrings.clearTime,
+                tooltip: l10n.clearTime,
                 onPressed: onClear,
               ),
           ],

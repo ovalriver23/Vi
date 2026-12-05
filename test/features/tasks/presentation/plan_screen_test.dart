@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vi/core/local_date.dart';
-import 'package:vi/core/strings.dart';
 import 'package:vi/features/tasks/data/task_repository.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 
@@ -19,27 +18,29 @@ void main() {
 
   testWidgets('adds a task through the sheet', (tester) async {
     await pumpPlanApp(tester);
+    final l10n = await loadEnStrings();
 
     await tester.tap(find.byType(FloatingActionButton));
     await settle(tester);
 
     await tester.enterText(find.byType(TextField), 'Buy milk');
-    await tester.tap(find.text(AppStrings.save));
+    await tester.tap(find.text(l10n.save));
     await settle(tester);
 
     expect(find.text('Buy milk'), findsOneWidget);
-    expect(find.text(AppStrings.planEmpty), findsNothing);
+    expect(find.text(l10n.planEmpty), findsNothing);
   });
 
   testWidgets('does not add a task with a blank title', (tester) async {
     await pumpPlanApp(tester);
+    final l10n = await loadEnStrings();
 
     await tester.tap(find.byType(FloatingActionButton));
     await settle(tester);
-    await tester.tap(find.text(AppStrings.save));
+    await tester.tap(find.text(l10n.save));
     await settle(tester);
 
-    expect(find.text(AppStrings.taskTitleRequired), findsOneWidget);
+    expect(find.text(l10n.taskTitleRequired), findsOneWidget);
   });
 
   testWidgets('completes a task by tapping its toggle', (tester) async {
@@ -60,12 +61,13 @@ void main() {
     final repo = await pumpPlanApp(tester);
     await seed(repo, title: 'Old title');
     await settle(tester);
+    final l10n = await loadEnStrings();
 
     await tester.tap(find.text('Old title'));
     await settle(tester);
 
     await tester.enterText(find.byType(TextField), 'New title');
-    await tester.tap(find.text(AppStrings.save));
+    await tester.tap(find.text(l10n.save));
     await settle(tester);
 
     expect(find.text('New title'), findsOneWidget);
@@ -76,14 +78,15 @@ void main() {
     final repo = await pumpPlanApp(tester);
     await seed(repo, title: 'Delete me');
     await settle(tester);
+    final l10n = await loadEnStrings();
 
     await tester.drag(find.text('Delete me'), const Offset(-500, 0));
     await settle(tester);
 
     expect(find.text('Delete me'), findsNothing);
-    expect(find.text(AppStrings.taskDeleted), findsOneWidget);
+    expect(find.text(l10n.taskDeleted), findsOneWidget);
 
-    await tester.tap(find.text(AppStrings.undo));
+    await tester.tap(find.text(l10n.undo));
     await settle(tester);
 
     expect(find.text('Delete me'), findsOneWidget);

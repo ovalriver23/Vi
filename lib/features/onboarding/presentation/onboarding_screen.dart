@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vi/app/router.dart';
-import 'package:vi/core/strings.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/features/wallpaper/presentation/wallpaper_providers.dart';
 import 'package:vi/features/wallpaper/rendering/screen_metrics.dart';
 
@@ -42,6 +42,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final hasBackground =
         ref.watch(wallpaperSettingsProvider).asData?.value.hasBackground ??
         false;
@@ -54,7 +55,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _finish,
-                child: const Text(AppStrings.onboardingSkip),
+                child: Text(l10n.onboardingSkip),
               ),
             ),
             Expanded(
@@ -62,35 +63,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 controller: _controller,
                 onPageChanged: (page) => setState(() => _page = page),
                 children: [
-                  const _Page(
+                  _Page(
                     icon: Icons.view_week_outlined,
-                    title: AppStrings.onboardingWelcomeTitle,
-                    body: AppStrings.onboardingWelcomeBody,
+                    title: l10n.onboardingWelcomeTitle,
+                    body: l10n.onboardingWelcomeBody,
                   ),
                   _Page(
                     icon: Icons.image_outlined,
-                    title: AppStrings.onboardingBackgroundTitle,
-                    body: AppStrings.onboardingBackgroundBody,
+                    title: l10n.onboardingBackgroundTitle,
+                    body: l10n.onboardingBackgroundBody,
                     action: hasBackground
-                        ? const _DoneChip(
-                            label: AppStrings.onboardingBackgroundDone,
-                          )
+                        ? _DoneChip(label: l10n.onboardingBackgroundDone)
                         : FilledButton.tonal(
                             onPressed: () => ref
                                 .read(wallpaperSettingsActionsProvider)
                                 .changeBackground(
                                   ScreenMetrics.of(context).physicalSize,
                                 ),
-                            child: const Text(AppStrings.changeBackground),
+                            child: Text(l10n.changeBackground),
                           ),
                   ),
                   _Page(
                     icon: Icons.phonelink_setup_outlined,
-                    title: AppStrings.onboardingSetupTitle,
-                    body: AppStrings.onboardingSetupBody,
+                    title: l10n.onboardingSetupTitle,
+                    body: l10n.onboardingSetupBody,
                     action: OutlinedButton(
                       onPressed: () => context.push(AppRoutes.setup),
-                      child: const Text(AppStrings.onboardingOpenSetup),
+                      child: Text(l10n.onboardingOpenSetup),
                     ),
                   ),
                 ],
@@ -105,9 +104,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 child: FilledButton(
                   onPressed: _next,
                   child: Text(
-                    _page < 2
-                        ? AppStrings.onboardingNext
-                        : AppStrings.onboardingStart,
+                    _page < 2 ? l10n.onboardingNext : l10n.onboardingStart,
                   ),
                 ),
               ),

@@ -2,7 +2,9 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vi/app/app.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/features/tasks/data/app_database.dart';
 import 'package:vi/features/tasks/data/task_repository.dart';
 import 'package:vi/features/tasks/presentation/task_providers.dart';
@@ -15,6 +17,10 @@ import 'package:vi/features/wallpaper/domain/wallpaper_settings_repository.dart'
 /// live drift watch-stream open, so there is always another frame scheduled and
 /// `pumpAndSettle` never returns. A few fixed pumps flush the stream's first
 /// emission and finish route transitions.
+/// The English localized strings, for asserting on visible text in tests.
+Future<AppLocalizations> loadEnStrings() =>
+    AppLocalizations.delegate.load(const Locale('en'));
+
 Future<void> settle(WidgetTester tester) async {
   await tester.pump();
   for (var i = 0; i < 5; i++) {

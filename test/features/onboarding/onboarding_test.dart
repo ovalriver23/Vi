@@ -3,7 +3,6 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vi/app/app.dart';
-import 'package:vi/core/strings.dart';
 import 'package:vi/features/tasks/data/app_database.dart';
 import 'package:vi/features/tasks/presentation/task_providers.dart';
 
@@ -24,15 +23,16 @@ void main() {
       UncontrolledProviderScope(container: container, child: const ViApp()),
     );
     await settle(tester);
+    final l10n = await loadEnStrings();
 
     // A brand-new install (onboardingDone defaults to false) lands here.
-    expect(find.text(AppStrings.onboardingWelcomeTitle), findsOneWidget);
+    expect(find.text(l10n.onboardingWelcomeTitle), findsOneWidget);
 
-    await tester.tap(find.text(AppStrings.onboardingSkip));
+    await tester.tap(find.text(l10n.onboardingSkip));
     await settle(tester);
 
     // Finishing onboarding redirects to the plan screen.
-    expect(find.text(AppStrings.planEmpty), findsOneWidget);
-    expect(find.text(AppStrings.onboardingWelcomeTitle), findsNothing);
+    expect(find.text(l10n.planEmpty), findsOneWidget);
+    expect(find.text(l10n.onboardingWelcomeTitle), findsNothing);
   });
 }

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vi/app/palette.dart';
 import 'package:vi/core/local_date.dart';
 import 'package:vi/core/minutes.dart';
-import 'package:vi/core/strings.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_layout.dart';
 
@@ -26,6 +25,7 @@ class WallpaperPainter extends CustomPainter {
     required this.textBrightness,
     required this.platform,
     required this.pixelRatio,
+    required this.weekdayLabels,
   });
 
   final ui.Image? background;
@@ -38,6 +38,10 @@ class WallpaperPainter extends CustomPainter {
   final Brightness textBrightness;
   final WallpaperPlatform platform;
   final double pixelRatio;
+
+  /// Monday-first short weekday names, localized by the caller (the painter has
+  /// no `BuildContext`).
+  final List<String> weekdayLabels;
 
   Color get _textColor => textBrightness == Brightness.dark
       ? const Color(0xDD1A1A1A)
@@ -130,7 +134,7 @@ class WallpaperPainter extends CustomPainter {
   double _paintHeader(Canvas canvas, Rect rect, LocalDate day) {
     final isHighlighted = day == highlightedDay;
     final weekday = _text(
-      AppStrings.weekdaysShort[day.weekday - 1].toUpperCase(),
+      weekdayLabels[day.weekday - 1].toUpperCase(),
       fontSize: 10 * pixelRatio,
       color: _textColor,
       weight: FontWeight.w600,
@@ -263,5 +267,6 @@ class WallpaperPainter extends CustomPainter {
       old.cardOpacity != cardOpacity ||
       old.textBrightness != textBrightness ||
       old.platform != platform ||
-      old.pixelRatio != pixelRatio;
+      old.pixelRatio != pixelRatio ||
+      old.weekdayLabels != weekdayLabels;
 }

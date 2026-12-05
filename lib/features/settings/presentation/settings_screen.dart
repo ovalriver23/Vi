@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vi/app/router.dart';
-import 'package:vi/core/strings.dart';
+import 'package:vi/core/l10n.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_settings.dart';
 import 'package:vi/features/wallpaper/presentation/wallpaper_providers.dart';
 import 'package:vi/features/wallpaper/rendering/screen_metrics.dart';
@@ -14,7 +14,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settingsAsync = ref.watch(wallpaperSettingsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.settingsTitle)),
+      appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: settingsAsync.when(
         data: (settings) => _SettingsBody(settings: settings),
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -32,6 +32,7 @@ class _SettingsBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actions = ref.read(wallpaperSettingsActionsProvider);
+    final l10n = context.l10n;
     final labelStyle = Theme.of(context).textTheme.titleSmall;
 
     return ListView(
@@ -39,21 +40,19 @@ class _SettingsBody extends ConsumerWidget {
       children: [
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text(AppStrings.backgroundSection),
+          title: Text(l10n.backgroundSection),
           subtitle: Text(
-            settings.hasBackground
-                ? AppStrings.backgroundSet
-                : AppStrings.backgroundNotSet,
+            settings.hasBackground ? l10n.backgroundSet : l10n.backgroundNotSet,
           ),
           trailing: FilledButton.tonal(
             onPressed: () => actions.changeBackground(
               ScreenMetrics.of(context).physicalSize,
             ),
-            child: const Text(AppStrings.changeBackground),
+            child: Text(l10n.changeBackground),
           ),
         ),
         const Divider(height: 32),
-        Text(AppStrings.daysShownLabel, style: labelStyle),
+        Text(l10n.daysShownLabel, style: labelStyle),
         const SizedBox(height: 8),
         SegmentedButton<int>(
           segments: const [
@@ -66,21 +65,21 @@ class _SettingsBody extends ConsumerWidget {
               actions.setDaysShown(selection.first),
         ),
         const SizedBox(height: 24),
-        Text(AppStrings.textColorLabel, style: labelStyle),
+        Text(l10n.textColorLabel, style: labelStyle),
         const SizedBox(height: 8),
         SegmentedButton<TextBrightness>(
-          segments: const [
+          segments: [
             ButtonSegment(
               value: TextBrightness.dark,
-              label: Text(AppStrings.brightnessDark),
+              label: Text(l10n.brightnessDark),
             ),
             ButtonSegment(
               value: TextBrightness.light,
-              label: Text(AppStrings.brightnessLight),
+              label: Text(l10n.brightnessLight),
             ),
             ButtonSegment(
               value: TextBrightness.auto,
-              label: Text(AppStrings.brightnessAuto),
+              label: Text(l10n.brightnessAuto),
             ),
           ],
           selected: {settings.textBrightness},
@@ -88,7 +87,7 @@ class _SettingsBody extends ConsumerWidget {
               actions.setTextBrightness(selection.first),
         ),
         const SizedBox(height: 24),
-        Text(AppStrings.cardOpacityLabel, style: labelStyle),
+        Text(l10n.cardOpacityLabel, style: labelStyle),
         _OpacitySlider(
           value: settings.cardOpacity,
           onChanged: actions.setCardOpacity,
@@ -97,19 +96,19 @@ class _SettingsBody extends ConsumerWidget {
         FilledButton.icon(
           onPressed: () => context.push(AppRoutes.preview),
           icon: const Icon(Icons.wallpaper_outlined),
-          label: const Text(AppStrings.previewButton),
+          label: Text(l10n.previewButton),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () => context.push(AppRoutes.setup),
           icon: const Icon(Icons.phonelink_setup_outlined),
-          label: const Text(AppStrings.setupOpen),
+          label: Text(l10n.setupOpen),
         ),
         const SizedBox(height: 24),
         TextButton.icon(
           onPressed: () => context.push(AppRoutes.privacy),
           icon: const Icon(Icons.lock_outline),
-          label: const Text(AppStrings.privacyOpen),
+          label: Text(l10n.privacyOpen),
         ),
       ],
     );

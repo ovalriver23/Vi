@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:vi/core/calendar_names.dart';
 import 'package:vi/features/tasks/presentation/task_providers.dart';
 import 'package:vi/features/wallpaper/application/wallpaper_files.dart';
 import 'package:vi/features/wallpaper/application/wallpaper_generator.dart';
@@ -41,6 +42,9 @@ WallpaperGenerator wallpaperGenerator(Ref ref) {
           pixelSize: view?.physicalSize ?? _fallbackSize,
           pixelRatio: view?.devicePixelRatio ?? _fallbackPixelRatio,
           platform: WallpaperPlatform.ios,
+          weekdayLabels: weekdaysShort(
+            ui.PlatformDispatcher.instance.locale.languageCode,
+          ),
         );
       } finally {
         background?.dispose();

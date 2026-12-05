@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vi/core/strings.dart';
 
 import '../../../helpers/pump_plan.dart';
 
@@ -8,17 +7,18 @@ void main() {
     tester,
   ) async {
     await pumpPlanApp(tester);
+    final l10n = await loadEnStrings();
 
-    await tester.tap(find.byTooltip(AppStrings.settingsTooltip));
+    await tester.tap(find.byTooltip(l10n.settingsTooltip));
     await settle(tester);
 
-    expect(find.text(AppStrings.daysShownLabel), findsOneWidget);
-    expect(find.text(AppStrings.textColorLabel), findsOneWidget);
-    expect(find.text(AppStrings.changeBackground), findsOneWidget);
+    expect(find.text(l10n.daysShownLabel), findsOneWidget);
+    expect(find.text(l10n.textColorLabel), findsOneWidget);
+    expect(find.text(l10n.changeBackground), findsOneWidget);
 
-    await tester.tap(find.text(AppStrings.previewButton));
+    await tester.tap(find.text(l10n.previewButton));
     await settle(tester);
 
-    expect(find.text(AppStrings.previewTitle), findsOneWidget);
+    expect(find.text(l10n.previewTitle), findsOneWidget);
   });
 }

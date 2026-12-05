@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vi/core/calendar_names.dart';
 import 'package:vi/core/local_date.dart';
 import 'package:vi/features/tasks/domain/task.dart';
 import 'package:vi/features/wallpaper/domain/wallpaper_layout.dart';
@@ -76,6 +77,7 @@ void main() {
     textBrightness: Brightness.light,
     platform: WallpaperPlatform.ios,
     pixelRatio: 2,
+    weekdayLabels: weekdaysShort('en'),
   );
 
   Future<void> expectGolden(
